@@ -1,0 +1,711 @@
+{
+  "version": "0.4",
+  "title": "Dónde se encuentran estas sustancias",
+  "type": "container",
+  "content": [
+    {
+      "id": "5e4ab62",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1400,
+          "sizes": []
+        },
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "flex_justify_content": "center",
+        "flex_gap": {
+          "column": "0",
+          "row": "0",
+          "isLinked": true,
+          "unit": "px",
+          "size": 0
+        },
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "padding": {
+          "unit": "px",
+          "top": "40",
+          "right": "20",
+          "bottom": "70",
+          "left": "20",
+          "isLinked": false
+        },
+        "padding_tablet": {
+          "unit": "px",
+          "top": "40",
+          "right": "30",
+          "bottom": "50",
+          "left": "30",
+          "isLinked": false
+        },
+        "padding_mobile": {
+          "unit": "px",
+          "top": "30",
+          "right": "20",
+          "bottom": "40",
+          "left": "20",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "5df2170",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "¿Dónde se encuentran estas <span style=\"color:#1F2E9A\">sustancias?</span>",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#29B6FF",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "25",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 90,
+              "sizes": []
+            },
+            "_element_custom_width_mobile": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Montserrat",
+            "typography_font_weight": "700",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 50,
+              "sizes": []
+            },
+            "typography_font_size_tablet": {
+              "unit": "px",
+              "size": 38,
+              "sizes": []
+            },
+            "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 28,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.25,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "5e1e669",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "settings": {
+            "editor": "<p>Estas sustancias son utilizadas en equipos de refrigeración, congelamiento y sistemas de aire acondicionado.</p>",
+            "align": "center",
+            "text_color": "#1A1A1A",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "70",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "30",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 54,
+              "sizes": []
+            },
+            "_element_custom_width_tablet": {
+              "unit": "%",
+              "size": 80,
+              "sizes": []
+            },
+            "_element_custom_width_mobile": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Montserrat",
+            "typography_font_weight": "400",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 20,
+              "sizes": []
+            },
+            "typography_font_size_tablet": {
+              "unit": "px",
+              "size": 18,
+              "sizes": []
+            },
+            "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 16,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.5,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "5dc5c77",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "css_classes": "ozono-carousel",
+            "width": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            },
+            "flex_direction": "column",
+            "flex_gap": {
+              "column": "0",
+              "row": "0",
+              "isLinked": true,
+              "unit": "px",
+              "size": 0
+            },
+            "padding": {
+              "unit": "%",
+              "top": "0",
+              "right": "9.7",
+              "bottom": "0",
+              "left": "1.5",
+              "isLinked": false
+            },
+            "padding_tablet": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": false
+            },
+            "padding_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": false
+            }
+          },
+          "elements": [
+            {
+              "id": "5d6d285",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "css_classes": "ozono-track",
+                "width": {
+                  "unit": "%",
+                  "size": 100,
+                  "sizes": []
+                },
+                "flex_direction": "row",
+                "flex_wrap": "nowrap",
+                "flex_align_items": "stretch",
+                "flex_gap": {
+                  "column": "0",
+                  "row": "0",
+                  "isLinked": true,
+                  "unit": "px",
+                  "size": 0
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "0",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0",
+                  "isLinked": true
+                }
+              },
+              "elements": [
+                {
+                  "id": "5bb20cb",
+                  "elType": "container",
+                  "isInner": true,
+                  "settings": {
+                    "content_width": "full",
+                    "css_classes": "ozono-card",
+                    "flex_direction": "column",
+                    "flex_gap": {
+                      "column": "0",
+                      "row": "0",
+                      "isLinked": true,
+                      "unit": "px",
+                      "size": 0
+                    },
+                    "padding": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "0",
+                      "bottom": "0",
+                      "left": "0",
+                      "isLinked": true
+                    },
+                    "background_background": "classic",
+                    "background_color": "#FFFFFF",
+                    "box_shadow_box_shadow_type": "yes",
+                    "box_shadow_box_shadow": {
+                      "horizontal": 0,
+                      "vertical": 4,
+                      "blur": 14,
+                      "spread": 0,
+                      "color": "rgba(0,0,0,0.12)"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "5b596d9",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "width": {
+                          "unit": "%",
+                          "size": 100,
+                          "sizes": []
+                        },
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "5b85bd2",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Sistemas de aire acondicionado",
+                        "header_size": "h3",
+                        "align": "center",
+                        "title_color": "#111111",
+                        "_css_classes": "ozono-card-title",
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Montserrat",
+                        "typography_font_weight": "700",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 24,
+                          "sizes": []
+                        },
+                        "typography_font_size_tablet": {
+                          "unit": "px",
+                          "size": 22,
+                          "sizes": []
+                        },
+                        "typography_font_size_mobile": {
+                          "unit": "px",
+                          "size": 20,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.15,
+                          "sizes": []
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "5c36fb6",
+                  "elType": "container",
+                  "isInner": true,
+                  "settings": {
+                    "content_width": "full",
+                    "css_classes": "ozono-card",
+                    "flex_direction": "column",
+                    "flex_gap": {
+                      "column": "0",
+                      "row": "0",
+                      "isLinked": true,
+                      "unit": "px",
+                      "size": 0
+                    },
+                    "padding": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "0",
+                      "bottom": "0",
+                      "left": "0",
+                      "isLinked": true
+                    },
+                    "background_background": "classic",
+                    "background_color": "#FFFFFF",
+                    "box_shadow_box_shadow_type": "yes",
+                    "box_shadow_box_shadow": {
+                      "horizontal": 0,
+                      "vertical": 4,
+                      "blur": 14,
+                      "spread": 0,
+                      "color": "rgba(0,0,0,0.12)"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "5bde5c4",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "width": {
+                          "unit": "%",
+                          "size": 100,
+                          "sizes": []
+                        },
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "5c0aabd",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Equipos de refrigeración domésticos e industriales",
+                        "header_size": "h3",
+                        "align": "center",
+                        "title_color": "#111111",
+                        "_css_classes": "ozono-card-title",
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Montserrat",
+                        "typography_font_weight": "700",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 24,
+                          "sizes": []
+                        },
+                        "typography_font_size_tablet": {
+                          "unit": "px",
+                          "size": 22,
+                          "sizes": []
+                        },
+                        "typography_font_size_mobile": {
+                          "unit": "px",
+                          "size": 20,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.15,
+                          "sizes": []
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "5cbbea1",
+                  "elType": "container",
+                  "isInner": true,
+                  "settings": {
+                    "content_width": "full",
+                    "css_classes": "ozono-card",
+                    "flex_direction": "column",
+                    "flex_gap": {
+                      "column": "0",
+                      "row": "0",
+                      "isLinked": true,
+                      "unit": "px",
+                      "size": 0
+                    },
+                    "padding": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "0",
+                      "bottom": "0",
+                      "left": "0",
+                      "isLinked": true
+                    },
+                    "background_background": "classic",
+                    "background_color": "#FFFFFF",
+                    "box_shadow_box_shadow_type": "yes",
+                    "box_shadow_box_shadow": {
+                      "horizontal": 0,
+                      "vertical": 4,
+                      "blur": 14,
+                      "spread": 0,
+                      "color": "rgba(0,0,0,0.12)"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "5c634af",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "width": {
+                          "unit": "%",
+                          "size": 100,
+                          "sizes": []
+                        },
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "5c8f9a8",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Exhibidoras autocontenidas y vitrinas refrigeradas",
+                        "header_size": "h3",
+                        "align": "center",
+                        "title_color": "#111111",
+                        "_css_classes": "ozono-card-title",
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Montserrat",
+                        "typography_font_weight": "700",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 24,
+                          "sizes": []
+                        },
+                        "typography_font_size_tablet": {
+                          "unit": "px",
+                          "size": 22,
+                          "sizes": []
+                        },
+                        "typography_font_size_mobile": {
+                          "unit": "px",
+                          "size": 20,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.15,
+                          "sizes": []
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "5d40d8c",
+                  "elType": "container",
+                  "isInner": true,
+                  "settings": {
+                    "content_width": "full",
+                    "css_classes": "ozono-card",
+                    "flex_direction": "column",
+                    "flex_gap": {
+                      "column": "0",
+                      "row": "0",
+                      "isLinked": true,
+                      "unit": "px",
+                      "size": 0
+                    },
+                    "padding": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "0",
+                      "bottom": "0",
+                      "left": "0",
+                      "isLinked": true
+                    },
+                    "background_background": "classic",
+                    "background_color": "#FFFFFF",
+                    "box_shadow_box_shadow_type": "yes",
+                    "box_shadow_box_shadow": {
+                      "horizontal": 0,
+                      "vertical": 4,
+                      "blur": 14,
+                      "spread": 0,
+                      "color": "rgba(0,0,0,0.12)"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "5ce839a",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "width": {
+                          "unit": "%",
+                          "size": 100,
+                          "sizes": []
+                        },
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "5d14893",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Texto de la tarjeta 4",
+                        "header_size": "h3",
+                        "align": "center",
+                        "title_color": "#111111",
+                        "_css_classes": "ozono-card-title",
+                        "_margin": {
+                          "unit": "px",
+                          "top": "0",
+                          "right": "0",
+                          "bottom": "0",
+                          "left": "0",
+                          "isLinked": true
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Montserrat",
+                        "typography_font_weight": "700",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 24,
+                          "sizes": []
+                        },
+                        "typography_font_size_tablet": {
+                          "unit": "px",
+                          "size": 22,
+                          "sizes": []
+                        },
+                        "typography_font_size_mobile": {
+                          "unit": "px",
+                          "size": 20,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.15,
+                          "sizes": []
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "5d9977e",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<style>\n.ozono-carousel{position:relative}\n.ozono-track{gap:0 var(--ozono-gap,9.9%)!important;--ozono-cols:3;--ozono-gap:9.9%;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:12px 8px 26px!important}\n.ozono-track::-webkit-scrollbar{display:none}\n.ozono-track>.ozono-card{flex:0 0 calc((100% - (var(--ozono-cols) - 1) * var(--ozono-gap)) / var(--ozono-cols))!important;width:auto!important;max-width:none!important;scroll-snap-align:start;overflow:hidden}\n.ozono-card .elementor-widget-image,.ozono-card .elementor-widget-image .elementor-widget-container{margin:0!important;width:100%}\n.ozono-card .elementor-widget-image img{display:block;width:100%;height:auto;aspect-ratio:332/320;object-fit:cover}\n.ozono-card .ozono-card-title{display:flex;align-items:center;justify-content:center;min-height:92px;margin:0!important;padding:14px 18px;box-sizing:border-box;text-align:center}\n.ozono-card .ozono-card-title .elementor-widget-container{width:100%;text-align:center}\n.ozono-card .ozono-card-title .elementor-heading-title{margin:0;text-wrap:balance}\n.ozono-carousel>.ozono-ui{position:absolute!important;inset:0;margin:0!important;pointer-events:none;z-index:3}\n.ozono-ui button{position:absolute;top:50%;width:64px;height:64px;margin:-32px 0 0!important;padding:0!important;display:flex;align-items:center;justify-content:center;border:0!important;border-radius:50%!important;background:#fff!important;color:#1F2E9A!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;cursor:pointer;pointer-events:auto;transition:opacity .2s ease,background-color .2s ease}\n.ozono-ui button svg{transition:stroke .2s ease}\n.ozono-ui button:active,.ozono-ui button:focus-visible{background:#1F2E9A!important}\n.ozono-ui button:active svg,.ozono-ui button:focus-visible svg{stroke:#fff}\n.ozono-ui button:focus-visible{outline:2px solid #1F2E9A;outline-offset:3px}\n@media (hover:hover){.ozono-ui button:hover{background:#1F2E9A!important}.ozono-ui button:hover svg{stroke:#fff}}\n.ozono-ui button.is-hidden{opacity:0;pointer-events:none}\n.ozono-ui .ozono-next{right:3.5%}\n.ozono-ui .ozono-prev{left:.5%}\n.ozono-ui .ozono-prev svg{transform:scaleX(-1)}\n@media (max-width:1024px){\n.ozono-track{--ozono-cols:2;--ozono-gap:4%}\n.ozono-ui button{width:46px;height:46px;margin-top:-23px!important}\n.ozono-ui .ozono-next{right:6px}\n.ozono-ui .ozono-prev{left:6px}\n}\n@media (max-width:767px){\n.ozono-track{--ozono-cols:1.15;--ozono-gap:5%}\n.ozono-card .ozono-card-title{min-height:80px}\n}\n</style>\n<button type=\"button\" class=\"ozono-prev is-hidden\" aria-label=\"Anterior\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1F2E9A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4l8 8-8 8\"/></svg></button><button type=\"button\" class=\"ozono-next\" aria-label=\"Siguiente\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1F2E9A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4l8 8-8 8\"/></svg></button>\n<script>\n(function(){\nfunction setup(ui){\nvar wrap=ui.closest('.ozono-carousel');\nif(!wrap||ui.dataset.ozonoInit)return;\nui.dataset.ozonoInit='1';\nvar track=wrap.querySelector('.ozono-track');\nvar prev=ui.querySelector('.ozono-prev');\nvar next=ui.querySelector('.ozono-next');\nif(!track||!prev||!next)return;\nfunction step(){\nvar card=track.querySelector('.ozono-card');\nif(!card)return track.clientWidth;\nvar g=parseFloat(getComputedStyle(track).columnGap)||0;\nreturn card.getBoundingClientRect().width+g;\n}\nfunction update(){\nvar max=track.scrollWidth-track.clientWidth;\nvar scrollable=max>4;\nprev.classList.toggle('is-hidden',!scrollable||track.scrollLeft<=4);\nnext.classList.toggle('is-hidden',!scrollable||track.scrollLeft>=max-4);\n}\nprev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'});});\nnext.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'});});\ntrack.addEventListener('scroll',update,{passive:true});\nwindow.addEventListener('resize',update);\nupdate();\n}\nfunction init(){document.querySelectorAll('.ozono-ui').forEach(setup);}\nif(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}\n})();\n</script>",
+                "_css_classes": "ozono-ui",
+                "_margin": {
+                  "unit": "px",
+                  "top": "0",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0",
+                  "isLinked": true
+                }
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_settings": []
+}
