@@ -1,0 +1,888 @@
+/* Notas y Casos de Éxito - estilos de la página individual */
+.nce-hero,
+.nce-leyenda,
+.nce-wrap {
+	--nce-azul: #1fa3f0;
+	--nce-azul-oscuro: #0b6fb3;
+	--nce-texto: #1f2933;
+	--nce-suave: #5b6b79;
+	--nce-linea: #dbe6ee;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Contenedor general ----------
+   Algunos temas colocan el contenido en un contenedor en fila (flex) o en
+   cuadrícula; este envoltorio hace que todo ocupe el ancho completo. */
+body { overflow-x: clip; }
+
+.nce-pagina {
+	display: block;
+	flex: 1 1 100%;
+	grid-column: 1 / -1;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+/* ---------- Cabecera ---------- */
+.nce-hero {
+	display: flex;
+	align-items: center;
+	min-height: 355px;
+	box-sizing: border-box;
+	/* Cabecera a todo el ancho de la pantalla aunque el tema use un contenedor angosto */
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+	color: #fff;
+	background:
+		linear-gradient(90deg,
+			rgba(31, 163, 240, .97) 0%,
+			rgba(31, 163, 240, .90) 28%,
+			rgba(31, 163, 240, .55) 52%,
+			rgba(40, 120, 180, .18) 78%,
+			rgba(40, 120, 180, .10) 100%),
+		var(--nce-img, none) center center / cover no-repeat,
+		var(--nce-azul);
+}
+
+.nce-hero__inner {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 48px 24px;
+	box-sizing: border-box;
+}
+
+.nce-hero__titulo {
+	max-width: 46%;
+	margin: 0;
+	color: #fff;
+	font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+/* ---------- Leyenda de la imagen ---------- */
+.nce-leyenda {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 10px 24px 0;
+	box-sizing: border-box;
+	color: var(--nce-suave);
+	font-size: .85rem;
+	font-style: italic;
+	line-height: 1.4;
+	text-align: right;
+}
+
+/* ---------- Cuerpo + lateral ---------- */
+.nce-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 56px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 48px 24px 72px;
+	box-sizing: border-box;
+	color: var(--nce-texto);
+}
+
+.nce-titulo {
+	margin: 0 0 14px;
+	font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+	font-weight: 700;
+	line-height: 1.25;
+	max-width: 40ch;
+	text-wrap: balance;
+}
+
+.nce-meta {
+	margin: 0 0 18px;
+	color: var(--nce-suave);
+	font-size: .9rem;
+}
+
+.nce-bajada {
+	margin: 0 0 32px;
+	padding-left: 18px;
+	border-left: 4px solid var(--nce-azul);
+	font-size: 1.3rem;
+	font-weight: 600;
+	line-height: 1.5;
+	max-width: 68ch;
+}
+
+.nce-contenido {
+	font-size: 1.0625rem;
+	line-height: 1.8;
+}
+
+.nce-contenido > * { max-width: 72ch; }
+.nce-contenido img,
+.nce-contenido figure,
+.nce-contenido iframe,
+.nce-contenido video { max-width: 100%; height: auto; }
+.nce-contenido h2,
+.nce-contenido h3 { margin: 2em 0 .6em; line-height: 1.3; }
+.nce-contenido a { color: var(--nce-azul-oscuro); }
+
+/* ---------- Notas recientes ---------- */
+.nce-lateral {
+	align-self: start;
+	padding-left: 32px;
+	border-left: 1px solid var(--nce-linea);
+}
+
+.nce-lateral__titulo {
+	margin: 0 0 20px;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--nce-azul-oscuro);
+}
+
+.nce-lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.nce-item + .nce-item {
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid var(--nce-linea);
+}
+
+.nce-item__enlace {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	color: inherit;
+	text-decoration: none;
+}
+
+.nce-item__img {
+	flex: 0 0 76px;
+	width: 76px;
+	height: 76px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--nce-linea);
+}
+
+.nce-item__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.nce-item__texto { display: block; min-width: 0; }
+
+.nce-item__fecha {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--nce-suave);
+	font-size: .8rem;
+}
+
+.nce-item__titulo {
+	display: block;
+	font-size: .97rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.nce-item__enlace:hover .nce-item__titulo,
+.nce-item__enlace:focus-visible .nce-item__titulo {
+	color: var(--nce-azul-oscuro);
+	text-decoration: underline;
+}
+
+.nce-item__enlace:focus-visible {
+	outline: 2px solid var(--nce-azul);
+	outline-offset: 4px;
+}
+
+.nce-vacio { color: var(--nce-suave); margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+	.nce-wrap {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+	.nce-lateral {
+		position: static;
+		padding: 32px 0 0;
+		border-left: 0;
+		border-top: 1px solid var(--nce-linea);
+	}
+}
+
+@media (max-width: 640px) {
+	.nce-hero { min-height: 260px; }
+	.nce-hero__inner { padding: 36px 20px; }
+	.nce-hero__titulo { max-width: 100%; }
+	.nce-hero {
+		background:
+			linear-gradient(90deg, rgba(31,163,240,.95) 0%, rgba(31,163,240,.80) 100%),
+			var(--nce-img, none) center center / cover no-repeat,
+			var(--nce-azul);
+	}
+	.nce-wrap { padding: 32px 20px 56px; }
+	.nce-leyenda { padding: 10px 20px 0; }
+	.nce-bajada { font-size: 1.15rem; }
+}
+
+/* ---------- Modo "dentro del tema": evitar que se repita el título/imagen del tema ---------- */
+body.nce-oculta-tema .entry-header,
+body.nce-oculta-tema .page-header,
+body.nce-oculta-tema .post-thumbnail,
+body.nce-oculta-tema .featured-image,
+body.nce-oculta-tema .entry-meta,
+body.nce-oculta-tema h1.entry-title,
+body.nce-oculta-tema h1.page-title {
+	display: none !important;
+}
+
+/* ---------- Foto de la nota, ficha de datos y etiquetas ---------- */
+.nce-foto { margin: 0 0 32px; }
+.nce-foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.nce-foto figcaption {
+	margin-top: 8px;
+	color: var(--nce-suave);
+	font-size: .85rem;
+	font-style: italic;
+	line-height: 1.4;
+}
+.nce-ficha {
+	margin: 40px 0 0;
+	padding: 20px 24px;
+	background: #f3f9fd;
+	border-left: 4px solid var(--nce-azul);
+	border-radius: 0 4px 4px 0;
+	max-width: 72ch;
+}
+.nce-ficha__fila { display: flex; gap: 16px; padding: 6px 0; }
+.nce-ficha__fila + .nce-ficha__fila { border-top: 1px solid var(--nce-linea); }
+.nce-ficha dt { flex: 0 0 160px; margin: 0; font-weight: 700; color: var(--nce-azul-oscuro); }
+.nce-ficha dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nce-ficha dd img { max-width: 100%; height: auto; }
+.nce-ficha a { color: var(--nce-azul-oscuro); }
+.nce-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.nce-tags li {
+	padding: 4px 12px;
+	border: 1px solid var(--nce-linea);
+	border-radius: 999px;
+	color: var(--nce-suave);
+	font-size: .85rem;
+}
+@media (max-width: 640px) {
+	.nce-ficha__fila { flex-direction: column; gap: 2px; }
+	.nce-ficha dt { flex-basis: auto; }
+}
+
+/* ---------- Banner con imagen que ya trae el degradado ---------- */
+.nce-pagina {
+	--nce-celeste: #2aa9f5;
+	--nce-navy: #1b2a9b;
+	--nce-azul: #1fa3f0;
+	--nce-texto: #1f2933;
+	--nce-suave: #5b6b79;
+	--nce-linea: #dbe6ee;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.nce-hero.nce-hero--sin-degradado,
+.nce-hero--sin-degradado {
+	background: var(--nce-img, none) center center / cover no-repeat, #1fa3f0;
+}
+
+/* ---------- Notas recientes: título en dos colores + tarjetas ---------- */
+.nce-recientes__titulo {
+	margin: 0 0 24px;
+	font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+.nce-t-a { color: var(--nce-celeste, #2aa9f5); }
+.nce-t-b { color: var(--nce-navy, #1b2a9b); }
+
+.nce-cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.nce-card { margin: 0; }
+.nce-card__enlace {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	color: inherit;
+	text-decoration: none;
+	box-shadow: 0 10px 30px rgba(20, 30, 90, .12);
+}
+.nce-card__enlace:focus-visible { outline: 2px solid var(--nce-celeste, #2aa9f5); outline-offset: 3px; }
+.nce-card__img { display: block; aspect-ratio: 5 / 3; overflow: hidden; background: var(--nce-linea, #dbe6ee); }
+.nce-card__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nce-card__cuerpo { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 18px 20px 16px; }
+.nce-card__titulo {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: #111;
+	font-size: .92rem;
+	font-weight: 700;
+	line-height: 1.45;
+	text-align: left;
+}
+.nce-card__pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.nce-card__fecha { color: #3949ab; font-size: .75rem; }
+.nce-card__mas { color: var(--nce-navy, #1b2a9b); font-size: .82rem; font-weight: 500; white-space: nowrap; }
+
+/* Notas recientes debajo de la nota */
+.nce-wrap--solo { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
+.nce-recientes--abajo {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 24px 72px;
+	box-sizing: border-box;
+}
+.nce-recientes--abajo .nce-recientes__titulo {
+	margin-bottom: 32px;
+	font-size: clamp(1.8rem, 3vw, 2.4rem);
+	text-align: center;
+}
+.nce-recientes--abajo .nce-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+	.nce-recientes--abajo .nce-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+	.nce-recientes--abajo { padding: 0 20px 56px; }
+	.nce-recientes--abajo .nce-cards { grid-template-columns: 1fr; }
+	.nce-hero.nce-hero--sin-degradado { background: var(--nce-img, none) center center / cover no-repeat, #1fa3f0; }
+}
+
+/* ---------- Listado de notas: [nce_notas] ---------- */
+.nce-listado {
+	width: 100%;
+	max-width: var(--nce-ancho, 1200px);
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+	--nce-celeste: #2aa9f5;
+	--nce-navy: #1b2a9b;
+	--nce-linea: #dbe6ee;
+	--nce-suave: #5b6b79;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.nce-listado .nce-cards { grid-template-columns: repeat(var(--nce-cols, 3), minmax(0, 1fr)); gap: 28px; }
+.nce-paginacion { margin-top: 40px; }
+.nce-paginacion ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nce-paginacion .page-numbers {
+	display: inline-block;
+	min-width: 40px;
+	padding: 8px 14px;
+	border: 1px solid var(--nce-linea);
+	border-radius: 999px;
+	box-sizing: border-box;
+	color: var(--nce-navy);
+	font-size: .9rem;
+	text-align: center;
+	text-decoration: none;
+}
+.nce-paginacion a.page-numbers:hover,
+.nce-paginacion a.page-numbers:focus-visible { background: #f3f9fd; }
+.nce-paginacion .page-numbers.current { background: var(--nce-navy); border-color: var(--nce-navy); color: #fff; }
+@media (max-width: 960px) {
+	.nce-listado .nce-cards { grid-template-columns: repeat(min(var(--nce-cols, 3), 2), minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+	.nce-listado .nce-cards { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tarjetas: sin subrayado (anula los estilos de enlace del tema) ---------- */
+.nce-pagina a.nce-card__enlace,
+.nce-pagina a.nce-card__enlace:hover,
+.nce-pagina a.nce-card__enlace:focus,
+.nce-pagina a.nce-card__enlace:active,
+.nce-pagina a.nce-card__enlace:visited,
+.nce-listado a.nce-card__enlace,
+.nce-listado a.nce-card__enlace:hover,
+.nce-listado a.nce-card__enlace:focus,
+.nce-listado a.nce-card__enlace:active,
+.nce-listado a.nce-card__enlace:visited,
+.nce-pagina a.nce-card__enlace *,
+.nce-listado a.nce-card__enlace * {
+	text-decoration: none !important;
+}
+.nce-paginacion a.page-numbers,
+.nce-paginacion a.page-numbers:hover,
+.nce-paginacion a.page-numbers:focus {
+	text-decoration: none !important;
+}
+
+/* ---------- Tarjetas en pantallas medianas y pequeñas ---------- */
+@media (max-width: 960px) {
+	/* La columna lateral pasa debajo de la nota: las tarjetas se reparten en el ancho disponible */
+	.nce-lateral .nce-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+@media (max-width: 640px) {
+	.nce-lateral .nce-cards,
+	.nce-recientes--abajo .nce-cards,
+	.nce-listado .nce-cards { grid-template-columns: 1fr; }
+	.nce-card__titulo { font-size: .95rem; }
+}
+
+/* ---------- Parte baja: navegación Anterior / Siguiente con el estilo del sitio ---------- */
+body.nce-pagina-nota .post-navigation,
+body.nce-pagina-nota nav.navigation.post-navigation {
+	margin: 0;
+	padding: 28px 0 8px;
+	border-top: 1px solid #dbe6ee;
+}
+body.nce-pagina-nota .post-navigation,
+body.nce-pagina-nota .post-navigation * {
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif !important;
+}
+body.nce-pagina-nota .post-navigation .nav-links {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+}
+body.nce-pagina-nota .post-navigation .nav-previous,
+body.nce-pagina-nota .post-navigation .nav-next {
+	flex: 1 1 0;
+	min-width: 0;
+}
+body.nce-pagina-nota .post-navigation .nav-next { margin-left: auto; text-align: right; }
+body.nce-pagina-nota .post-navigation a,
+body.nce-pagina-nota .post-navigation a:visited {
+	color: #1b2a9b;
+	font-size: .95rem;
+	font-weight: 600;
+	line-height: 1.45;
+	text-decoration: none !important;
+}
+body.nce-pagina-nota .post-navigation .ast-post-nav,
+body.nce-pagina-nota .post-navigation .nav-subtitle,
+body.nce-pagina-nota .post-navigation .post-navigation-label {
+	display: block;
+	margin-bottom: 4px;
+	color: #2aa9f5;
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.nce-pagina-nota .post-navigation a:hover,
+body.nce-pagina-nota .post-navigation a:focus-visible { color: #2aa9f5; }
+body.nce-pagina-nota .post-navigation a:focus-visible { outline: 2px solid #2aa9f5; outline-offset: 4px; }
+@media (max-width: 640px) {
+	body.nce-pagina-nota .post-navigation .nav-links { flex-direction: column; gap: 20px; }
+	body.nce-pagina-nota .post-navigation .nav-next { margin-left: 0; text-align: left; }
+}
+
+/* ---------- Bloque de la cabecera (se mueve justo debajo del menú) ---------- */
+.nce-hero-bloque { display: block; width: 100%; max-width: 100%; }
+
+/* ---------- Fotos: esquinas redondeadas y leyenda natural (sin caja blanca) ---------- */
+.nce-pagina {
+	--nce-radio-foto: 16px;
+}
+
+/* Foto de la nota y su leyenda: se anulan los fondos y sombras que el tema pone a figure/figcaption */
+.nce-pagina .nce-foto,
+.nce-pagina .nce-foto figcaption {
+	background: transparent !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	padding: 0 !important;
+}
+.nce-pagina .nce-foto img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--nce-radio-foto) !important;
+	box-shadow: none !important;
+}
+.nce-pagina .nce-foto figcaption {
+	margin: 10px 0 0 !important;
+	color: var(--nce-suave);
+	font-size: .85rem;
+	font-style: italic !important;
+	line-height: 1.4;
+	text-align: left;
+}
+
+/* Leyenda cuando la foto va en el banner */
+.nce-pagina .nce-leyenda,
+.nce-leyenda {
+	background: transparent !important;
+	box-shadow: none !important;
+	font-style: italic !important;
+}
+
+/* Todas las demás fotos que se agreguen dentro de la nota */
+.nce-pagina .nce-contenido img,
+.nce-pagina .nce-contenido .wp-block-image img,
+.nce-pagina .nce-contenido .wp-caption img,
+.nce-pagina .nce-contenido .elementor-widget-image img,
+.nce-pagina .nce-ficha dd img {
+	border-radius: var(--nce-radio-foto);
+}
+.nce-pagina .nce-contenido figure,
+.nce-pagina .nce-contenido .wp-caption {
+	background: transparent;
+	box-shadow: none;
+	border: 0;
+	padding: 0;
+}
+.nce-pagina .nce-contenido figcaption,
+.nce-pagina .nce-contenido .wp-caption-text {
+	background: transparent;
+	margin-top: 8px;
+	padding: 0;
+	color: var(--nce-suave);
+	font-size: .85rem;
+	font-style: italic;
+	line-height: 1.4;
+	text-align: left;
+}
+
+/* ---------- Carrusel de notas ---------- */
+.nce-carrusel {
+	--nce-celeste: #2aa9f5;
+	--nce-navy: #1b2a9b;
+	--nce-linea: #dbe6ee;
+	position: relative;
+	width: 100%;
+	max-width: var(--nce-ancho, 1200px);
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+	color: #1f2933;
+}
+.nce-carrusel__titulo {
+	margin: 0 0 20px;
+	font-size: clamp(1.6rem, 3vw, 2.25rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+.nce-carrusel .nce-t-a { color: var(--nce-celeste); }
+.nce-carrusel .nce-t-b { color: var(--nce-navy); }
+
+/* Ancho de una tarjeta (para centrar las flechas sobre el borde inferior de la foto) */
+.nce-carrusel__marco {
+	--nce-w: calc((100cqw - 48px) / 3);
+	position: relative;
+	container-type: inline-size;
+}
+.nce-carrusel__pista {
+	display: flex;
+	gap: 24px;
+	margin: -20px -24px -32px;
+	padding: 20px 24px 40px; /* espacio para que no se corte la sombra de las tarjetas */
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-padding: 0 24px;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.nce-carrusel__pista::-webkit-scrollbar { display: none; }
+.nce-carrusel__pista:focus-visible { outline: 2px solid var(--nce-celeste); outline-offset: 2px; }
+
+/* 3 tarjetas completas en escritorio */
+.nce-ccard { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; margin: 0; scroll-snap-align: start; }
+.nce-carrusel a.nce-ccard__enlace,
+.nce-carrusel a.nce-ccard__enlace:hover,
+.nce-carrusel a.nce-ccard__enlace:focus,
+.nce-carrusel a.nce-ccard__enlace:visited,
+.nce-carrusel a.nce-ccard__enlace * {
+	text-decoration: none !important;
+}
+.nce-ccard__enlace {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	color: inherit;
+	box-shadow: 0 10px 30px rgba(20, 30, 90, .12);
+}
+.nce-ccard__enlace:focus-visible { outline: 2px solid var(--nce-celeste); outline-offset: 3px; }
+.nce-ccard__img { display: block; aspect-ratio: 5 / 3; overflow: hidden; background: var(--nce-linea); }
+.nce-ccard__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nce-ccard__cuerpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 14px 18px 18px; }
+.nce-ccard__fecha { color: #5b69c8; font-size: calc(.72rem + 1px); font-weight: 400; }
+.nce-ccard__titulo {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: #111;
+	font-size: .9rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-align: left;
+}
+.nce-ccard__texto,
+.nce-ccard__mas { font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.nce-ccard__texto {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: #222;
+	font-size: .8rem;
+	line-height: 1.5;
+	text-align: left;
+}
+.nce-ccard__mas { margin-top: auto; padding-top: 12px; color: var(--nce-navy); font-size: calc(.82rem + 1px); font-weight: 500; }
+
+/* Flechas: círculo gris con flecha blanca, sobre el borde inferior de la foto */
+.nce-carrusel__btn {
+	position: absolute;
+	top: 30%;
+	top: calc(var(--nce-w) * 0.6);
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(196, 198, 206, .95);
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+	transform: translateY(-50%);
+	transition: background .2s ease, opacity .2s ease;
+}
+.nce-carrusel__btn[hidden] { display: none; }
+.nce-carrusel__btn--prev { left: 10px; }
+.nce-carrusel__btn--prev svg { transform: rotate(180deg); }
+.nce-carrusel__btn--next { right: 10px; }
+.nce-carrusel__btn:hover,
+.nce-carrusel__btn:focus-visible { background: var(--nce-navy); }
+.nce-carrusel__btn:focus-visible { outline: 2px solid var(--nce-celeste); outline-offset: 2px; }
+.nce-carrusel__btn:disabled { opacity: 0; pointer-events: none; }
+
+@media (max-width: 960px) {
+	.nce-carrusel__marco { --nce-w: calc((100cqw - 24px) / 2); }
+	.nce-ccard { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 640px) {
+	.nce-carrusel { padding: 0 16px; }
+	.nce-carrusel__marco { --nce-w: calc(100cqw * .86); }
+	.nce-carrusel__pista { gap: 16px; }
+	.nce-ccard { flex-basis: 86%; }
+	.nce-carrusel__btn { width: 30px; height: 30px; }
+}
+
+/* ---------- Listado: nota destacada grande ---------- */
+.nce-dest { margin: 0 0 32px; }
+.nce-listado a.nce-dest__enlace,
+.nce-listado a.nce-dest__enlace:hover,
+.nce-listado a.nce-dest__enlace:focus,
+.nce-listado a.nce-dest__enlace:visited,
+.nce-listado a.nce-dest__enlace * {
+	text-decoration: none !important;
+}
+.nce-dest__enlace {
+	display: grid;
+	grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+	overflow: hidden;
+	border-radius: 20px;
+	background: #fff;
+	color: inherit;
+	box-shadow: 0 10px 30px rgba(20, 30, 90, .12);
+}
+.nce-dest__enlace:focus-visible { outline: 2px solid var(--nce-celeste, #2aa9f5); outline-offset: 3px; }
+.nce-dest__img { position: relative; display: block; min-height: 300px; background: var(--nce-linea, #dbe6ee); }
+.nce-dest__img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.nce-dest__cuerpo { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 36px 44px; }
+.nce-dest__titulo {
+	color: var(--nce-navy, #1b2a9b);
+	font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+	font-weight: 800;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+.nce-dest__texto {
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	color: #222;
+	font-size: .85rem;
+	line-height: 1.55;
+	text-align: justify;
+}
+.nce-dest__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: #555; font-size: .72rem; }
+.nce-dest__fecha { color: #3949ab; }
+.nce-dest__boton {
+	align-self: flex-start;
+	margin-top: 6px;
+	padding: 9px 18px;
+	border-radius: 2px;
+	background: #fde76b;
+	color: var(--nce-navy, #1b2a9b);
+	font-size: .8rem;
+	font-weight: 700;
+}
+@media (max-width: 760px) {
+	.nce-dest__enlace { grid-template-columns: 1fr; }
+	.nce-dest__img { min-height: 0; aspect-ratio: 16 / 10; }
+	.nce-dest__cuerpo { padding: 22px 20px 26px; }
+}
+
+/* ---------- Paginación: cuadros con borde celeste (la actual rellena) ---------- */
+.nce-paginacion { margin-top: 44px; }
+.nce-paginacion ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.nce-paginacion .page-numbers,
+.nce-paginacion a.page-numbers,
+.nce-paginacion a.page-numbers:visited {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 8px;
+	border: 1.5px solid #29b6f6;
+	border-radius: 3px;
+	background: #fff;
+	box-sizing: border-box;
+	color: #29b6f6;
+	font-size: .95rem;
+	font-weight: 700;
+	line-height: 1;
+	text-decoration: none !important;
+}
+.nce-paginacion a.page-numbers:hover,
+.nce-paginacion a.page-numbers:focus-visible { background: #e8f6fe; color: #1b9be0; }
+.nce-paginacion .page-numbers.current { background: #29b6f6; border-color: #29b6f6; color: #fff; }
+.nce-paginacion .page-numbers.dots { border-color: transparent; background: transparent; }
+.nce-paginacion .page-numbers.prev svg { transform: rotate(180deg); }
+.nce-paginacion .page-numbers svg { display: block; }
+.nce-paginacion .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Listado: ajustes finos al diseño ---------- */
+.nce-dest__texto { font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.nce-dest__fecha,
+.nce-card__fecha { color: #5b69c8; }
+.nce-dest__lectura { color: #555; }
+.nce-dest__boton { font-size: .78rem; }
+.nce-card__mas { font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+/* Paginación un poco más compacta, como en el diseño */
+.nce-paginacion { margin-top: 30px; }
+.nce-paginacion ul { gap: 14px; }
+.nce-paginacion .page-numbers,
+.nce-paginacion a.page-numbers,
+.nce-paginacion a.page-numbers:visited {
+	min-width: 32px;
+	height: 32px;
+	font-size: .9rem;
+}
+
+@media (max-width: 640px) {
+	.nce-listado { padding: 0 16px; }
+}
+
+/* ---------- Tarjetas: borde fino y sombra bien visibles ---------- */
+.nce-pagina a.nce-card__enlace,
+.nce-pagina a.nce-card__enlace:hover,
+.nce-pagina a.nce-card__enlace:focus,
+.nce-listado a.nce-card__enlace,
+.nce-listado a.nce-card__enlace:hover,
+.nce-listado a.nce-card__enlace:focus,
+.nce-listado a.nce-dest__enlace,
+.nce-listado a.nce-dest__enlace:hover,
+.nce-listado a.nce-dest__enlace:focus,
+.nce-carrusel a.nce-ccard__enlace,
+.nce-carrusel a.nce-ccard__enlace:hover,
+.nce-carrusel a.nce-ccard__enlace:focus {
+	box-sizing: border-box;
+	border: 1px solid #e3e8f2 !important;
+	box-shadow: 0 8px 28px rgba(15, 25, 80, .16), 0 2px 6px rgba(15, 25, 80, .08) !important;
+}
+/* Sin subrayado dentro de las tarjetas (los hijos no deben tener borde inferior) */
+.nce-pagina a.nce-card__enlace *,
+.nce-listado a.nce-card__enlace *,
+.nce-listado a.nce-dest__enlace *,
+.nce-carrusel a.nce-ccard__enlace * {
+	border-bottom: 0 !important;
+}
+
+@media (max-width: 640px) {
+	/* El carrusel tiene 16 px de margen lateral en celular: se ajusta la pista para no ensanchar la página */
+	.nce-carrusel__pista { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; }
+}
+
+/* ---------- Carrusel: efecto al pasar el mouse por una tarjeta ---------- */
+.nce-ccard__enlace,
+.nce-ccard__img img,
+.nce-ccard__mas .nce-ccard__flecha { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.nce-ccard__titulo { transition: color .3s ease; }
+.nce-ccard__mas { transition: color .3s ease; }
+.nce-ccard__mas span[aria-hidden] { display: inline-block; transition: transform .3s ease; }
+
+@media (hover: hover) {
+	.nce-carrusel a.nce-ccard__enlace:hover,
+	.nce-carrusel a.nce-ccard__enlace:focus-visible {
+		transform: translateY(-8px);
+		border-color: #2aa9f5 !important;
+		box-shadow: 0 18px 40px rgba(27, 42, 155, .28), 0 4px 12px rgba(27, 42, 155, .14) !important;
+	}
+	.nce-carrusel a.nce-ccard__enlace:hover .nce-ccard__img img,
+	.nce-carrusel a.nce-ccard__enlace:focus-visible .nce-ccard__img img { transform: scale(1.06); }
+	.nce-carrusel a.nce-ccard__enlace:hover .nce-ccard__titulo,
+	.nce-carrusel a.nce-ccard__enlace:focus-visible .nce-ccard__titulo { color: #1b2a9b; }
+	.nce-carrusel a.nce-ccard__enlace:hover .nce-ccard__mas span[aria-hidden],
+	.nce-carrusel a.nce-ccard__enlace:focus-visible .nce-ccard__mas span[aria-hidden] { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.nce-ccard__enlace,
+	.nce-ccard__img img,
+	.nce-ccard__mas span[aria-hidden] { transition: none; }
+	.nce-carrusel a.nce-ccard__enlace:hover { transform: none; }
+}
+
+/* ---------- Listado: al pasar el mouse solo la imagen se agranda (la tarjeta no se mueve) ---------- */
+.nce-card__img,
+.nce-dest__img { overflow: hidden; }
+.nce-card__img img,
+.nce-dest__img img { transition: transform .4s ease; }
+
+@media (hover: hover) {
+	.nce-listado a.nce-card__enlace:hover .nce-card__img img,
+	.nce-listado a.nce-card__enlace:focus-visible .nce-card__img img,
+	.nce-listado a.nce-dest__enlace:hover .nce-dest__img img,
+	.nce-listado a.nce-dest__enlace:focus-visible .nce-dest__img img { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.nce-card__img img,
+	.nce-dest__img img { transition: none; }
+	.nce-listado a.nce-card__enlace:hover .nce-card__img img,
+	.nce-listado a.nce-dest__enlace:hover .nce-dest__img img { transform: none; }
+}

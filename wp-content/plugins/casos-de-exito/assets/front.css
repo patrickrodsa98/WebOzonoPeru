@@ -1,0 +1,217 @@
+/* Casos de Éxito - carrusel responsive */
+.cex {
+	--cex-azul: #29B6FF;
+	--cex-boton: #FFE45C;
+	--cex-boton-texto: #1E2B9B;
+	--cex-n: var(--cex-n-d, 3.2);
+	--cex-g: var(--cex-g-d, 3);
+	--cex-gap: var(--cex-gap-d, 36px);
+	--cex-resta: var(--cex-gap);
+	position: relative;
+	width: 100%;
+	max-width: var(--cex-ancho, 1200px);
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+	color: #fff;
+}
+.cex *,
+.cex *::before,
+.cex *::after { box-sizing: border-box; }
+
+.cex__marco {
+	position: relative;
+	width: 100%;
+	/* En computadora la caja mide justo lo que ocupan las tarjetas y queda alineada a la izquierda */
+	max-width: calc(var(--cex-n) * var(--cex-card-w, 250px) + var(--cex-g) * var(--cex-gap));
+}
+
+/* Pista deslizable (el espacio extra evita que se corte la sombra) */
+.cex__pista {
+	display: flex;
+	gap: var(--cex-gap);
+	margin: -14px -24px -34px;
+	padding: 14px 24px 34px;
+	width: calc(100% - var(--cex-resta, 0px) + 48px);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scroll-padding: 0 24px;
+	/* Corta a la derecha justo en el borde de la caja (la siguiente tarjeta no se asoma) y deja respirar la sombra */
+	clip-path: inset(-24px 24px -40px 0);
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.cex__pista::-webkit-scrollbar { display: none; }
+.cex__pista:focus-visible { outline: 2px solid var(--cex-azul); outline-offset: 2px; }
+
+/* Tarjeta */
+.cex-card {
+	position: relative;
+	flex: 0 0 min(var(--cex-card-w, 250px), calc((100% - ((var(--cex-g) - var(--cex-gx, 1)) * var(--cex-gap))) / var(--cex-n)));
+	min-width: 0;
+	aspect-ratio: 227 / 290;
+	overflow: hidden;
+	border-radius: 8px;
+	background: linear-gradient(160deg, #dbe6ee, #b9cbd9);
+	box-shadow: 0 4px 14px rgba(15, 25, 80, .14);
+	scroll-snap-align: start;
+	cursor: pointer;
+	isolation: isolate;
+}
+.cex-card:focus-visible { outline: 2px solid var(--cex-boton-texto); outline-offset: 3px; }
+
+.cex-card__img { position: absolute; inset: 0; }
+.cex-card__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform .5s ease;
+}
+.cex-card.is-active .cex-card__img img { transform: scale(1.05); }
+.cex-card__img img { border-radius: 0; }
+
+/* Franja inferior: se agranda para mostrar el texto y el botón */
+.cex-card__panel {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	padding: 14px 16px;
+	background: var(--cex-azul);
+}
+.cex-card__fila {
+	display: grid;
+	grid-template-rows: 1fr;
+	transition: grid-template-rows .35s ease;
+}
+.cex-card__fila > div { min-height: 0; overflow: hidden; }
+.cex-card__fila--extra { grid-template-rows: 0fr; }
+.cex-card__fila--extra > div { visibility: hidden; transition: visibility 0s linear .35s; }
+
+.cex-card.is-active .cex-card__fila--titulo { grid-template-rows: 0fr; }
+.cex-card.is-active .cex-card__fila--extra { grid-template-rows: 1fr; }
+.cex-card.is-active .cex-card__fila--extra > div { visibility: visible; transition-delay: 0s; }
+
+/* Título que se mantiene al abrir (opción) y tarjetas sin texto */
+.cex--titulo-abierto .cex-card.is-active .cex-card__fila--titulo,
+.cex-card--sin-desc.is-active .cex-card__fila--titulo { grid-template-rows: 1fr; }
+.cex--titulo-abierto .cex-card.is-active .cex-card__fila--titulo > div,
+.cex-card--sin-desc.is-active .cex-card__fila--titulo > div { padding-bottom: 10px; }
+
+.cex .cex-card__titulo {
+	margin: 0 !important;
+	padding: 0;
+	color: #fff !important;
+	font-family: inherit;
+	font-size: var(--cex-fs-titulo, 18px);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+}
+.cex .cex-card__desc {
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin: 0 0 16px !important;
+	padding: 0;
+	color: #fff;
+	font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	font-size: var(--cex-fs-desc, 13px);
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: left;
+}
+.cex a.cex-card__boton,
+.cex a.cex-card__boton:visited {
+	display: inline-block;
+	padding: 10px 22px;
+	border: 0 !important;
+	border-radius: 3px;
+	background: var(--cex-boton);
+	color: var(--cex-boton-texto) !important;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none !important;
+	transition: filter .2s ease, transform .2s ease;
+}
+.cex a.cex-card__boton:hover,
+.cex a.cex-card__boton:focus-visible { filter: brightness(.95); transform: translateY(-1px); }
+.cex a.cex-card__boton:focus-visible { outline: 2px solid var(--cex-boton-texto); outline-offset: 2px; }
+
+/* Flechas */
+.cex__btn {
+	position: absolute;
+	top: calc(50% - 8px);
+	z-index: 5;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--cex-boton-texto);
+	cursor: pointer;
+	box-shadow: 0 2px 10px rgba(15, 25, 80, .25);
+	transform: translateY(-50%);
+	transition: transform .2s ease, opacity .2s ease, background .2s ease;
+}
+.cex__btn[hidden] { display: none; }
+.cex__btn--prev { left: 8px; }
+.cex__btn--prev svg { transform: rotate(180deg); }
+.cex__btn--next { right: 8px; }
+.cex__btn:hover,
+.cex__btn:focus-visible { transform: translateY(-50%) scale(1.08); }
+.cex__btn:focus-visible { outline: 2px solid var(--cex-azul); outline-offset: 2px; }
+.cex__btn:disabled { opacity: 0; pointer-events: none; }
+
+.cex-vacio { margin: 0; padding: 16px; color: #555; text-align: center; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+	.cex {
+		--cex-n: var(--cex-n-t, 2.2);
+		--cex-g: var(--cex-g-t, 2);
+		--cex-gap: min(var(--cex-gap-d, 36px), 24px);
+		--cex-card-w: 9999px;
+		--cex-resta: 0px;
+		--cex-gx: 0;
+	}
+}
+
+/* Celular: una tarjeta por pantalla; se abre al tocarla */
+@media (max-width: 640px) {
+	.cex {
+		--cex-n: var(--cex-n-m, 1.12);
+		--cex-g: var(--cex-g-m, 1);
+		--cex-gap: min(var(--cex-gap-d, 36px), 16px);
+		--cex-card-w: 9999px;
+		--cex-resta: 0px;
+		--cex-gx: 0;
+		padding: 0 16px;
+	}
+	.cex__pista { margin-left: -16px; margin-right: -16px; width: calc(100% + 32px); padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; clip-path: inset(-24px 16px -40px 0); }
+	.cex__btn { width: 34px; height: 34px; }
+	.cex__btn--prev { left: 4px; }
+	.cex__btn--next { right: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cex__pista { scroll-behavior: auto; }
+	.cex-card__fila,
+	.cex-card__img img,
+	.cex__btn,
+	.cex a.cex-card__boton { transition: none; }
+}

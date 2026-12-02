@@ -1,0 +1,217 @@
+/* Migración de Empresas - carrusel responsive */
+.mge {
+	--mge-azul: #29B6FF;
+	--mge-boton: #FFE45C;
+	--mge-boton-texto: #1E2B9B;
+	--mge-n: var(--mge-n-d, 3.2);
+	--mge-g: var(--mge-g-d, 3);
+	--mge-gap: var(--mge-gap-d, 36px);
+	--mge-resta: var(--mge-gap);
+	position: relative;
+	width: 100%;
+	max-width: var(--mge-ancho, 1200px);
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+	color: #fff;
+}
+.mge *,
+.mge *::before,
+.mge *::after { box-sizing: border-box; }
+
+.mge__marco {
+	position: relative;
+	width: 100%;
+	/* En computadora la caja mide justo lo que ocupan las tarjetas y queda alineada a la izquierda */
+	max-width: calc(var(--mge-n) * var(--mge-card-w, 250px) + var(--mge-g) * var(--mge-gap));
+}
+
+/* Pista deslizable (el espacio extra evita que se corte la sombra) */
+.mge__pista {
+	display: flex;
+	gap: var(--mge-gap);
+	margin: -14px -24px -34px;
+	padding: 14px 24px 34px;
+	width: calc(100% - var(--mge-resta, 0px) + 48px);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scroll-padding: 0 24px;
+	/* Corta a la derecha justo en el borde de la caja (la siguiente tarjeta no se asoma) y deja respirar la sombra */
+	clip-path: inset(-24px 24px -40px 0);
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.mge__pista::-webkit-scrollbar { display: none; }
+.mge__pista:focus-visible { outline: 2px solid var(--mge-azul); outline-offset: 2px; }
+
+/* Tarjeta */
+.mge-card {
+	position: relative;
+	flex: 0 0 min(var(--mge-card-w, 250px), calc((100% - ((var(--mge-g) - var(--mge-gx, 1)) * var(--mge-gap))) / var(--mge-n)));
+	min-width: 0;
+	aspect-ratio: 227 / 290;
+	overflow: hidden;
+	border-radius: 8px;
+	background: linear-gradient(160deg, #dbe6ee, #b9cbd9);
+	box-shadow: 0 4px 14px rgba(15, 25, 80, .14);
+	scroll-snap-align: start;
+	cursor: pointer;
+	isolation: isolate;
+}
+.mge-card:focus-visible { outline: 2px solid var(--mge-boton-texto); outline-offset: 3px; }
+
+.mge-card__img { position: absolute; inset: 0; }
+.mge-card__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform .5s ease;
+}
+.mge-card.is-active .mge-card__img img { transform: scale(1.05); }
+.mge-card__img img { border-radius: 0; }
+
+/* Franja inferior: se agranda para mostrar el texto y el botón */
+.mge-card__panel {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	padding: 14px 16px;
+	background: var(--mge-azul);
+}
+.mge-card__fila {
+	display: grid;
+	grid-template-rows: 1fr;
+	transition: grid-template-rows .35s ease;
+}
+.mge-card__fila > div { min-height: 0; overflow: hidden; }
+.mge-card__fila--extra { grid-template-rows: 0fr; }
+.mge-card__fila--extra > div { visibility: hidden; transition: visibility 0s linear .35s; }
+
+.mge-card.is-active .mge-card__fila--titulo { grid-template-rows: 0fr; }
+.mge-card.is-active .mge-card__fila--extra { grid-template-rows: 1fr; }
+.mge-card.is-active .mge-card__fila--extra > div { visibility: visible; transition-delay: 0s; }
+
+/* Título que se mantiene al abrir (opción) y tarjetas sin texto */
+.mge--titulo-abierto .mge-card.is-active .mge-card__fila--titulo,
+.mge-card--sin-desc.is-active .mge-card__fila--titulo { grid-template-rows: 1fr; }
+.mge--titulo-abierto .mge-card.is-active .mge-card__fila--titulo > div,
+.mge-card--sin-desc.is-active .mge-card__fila--titulo > div { padding-bottom: 10px; }
+
+.mge .mge-card__titulo {
+	margin: 0 !important;
+	padding: 0;
+	color: #fff !important;
+	font-family: inherit;
+	font-size: var(--mge-fs-titulo, 18px);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+}
+.mge .mge-card__desc {
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin: 0 0 16px !important;
+	padding: 0;
+	color: #fff;
+	font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	font-size: var(--mge-fs-desc, 13px);
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: left;
+}
+.mge a.mge-card__boton,
+.mge a.mge-card__boton:visited {
+	display: inline-block;
+	padding: 10px 22px;
+	border: 0 !important;
+	border-radius: 3px;
+	background: var(--mge-boton);
+	color: var(--mge-boton-texto) !important;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none !important;
+	transition: filter .2s ease, transform .2s ease;
+}
+.mge a.mge-card__boton:hover,
+.mge a.mge-card__boton:focus-visible { filter: brightness(.95); transform: translateY(-1px); }
+.mge a.mge-card__boton:focus-visible { outline: 2px solid var(--mge-boton-texto); outline-offset: 2px; }
+
+/* Flechas */
+.mge__btn {
+	position: absolute;
+	top: calc(50% - 8px);
+	z-index: 5;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--mge-boton-texto);
+	cursor: pointer;
+	box-shadow: 0 2px 10px rgba(15, 25, 80, .25);
+	transform: translateY(-50%);
+	transition: transform .2s ease, opacity .2s ease, background .2s ease;
+}
+.mge__btn[hidden] { display: none; }
+.mge__btn--prev { left: 8px; }
+.mge__btn--prev svg { transform: rotate(180deg); }
+.mge__btn--next { right: 8px; }
+.mge__btn:hover,
+.mge__btn:focus-visible { transform: translateY(-50%) scale(1.08); }
+.mge__btn:focus-visible { outline: 2px solid var(--mge-azul); outline-offset: 2px; }
+.mge__btn:disabled { opacity: 0; pointer-events: none; }
+
+.mge-vacio { margin: 0; padding: 16px; color: #555; text-align: center; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+	.mge {
+		--mge-n: var(--mge-n-t, 2.2);
+		--mge-g: var(--mge-g-t, 2);
+		--mge-gap: min(var(--mge-gap-d, 36px), 24px);
+		--mge-card-w: 9999px;
+		--mge-resta: 0px;
+		--mge-gx: 0;
+	}
+}
+
+/* Celular: una tarjeta por pantalla; se abre al tocarla */
+@media (max-width: 640px) {
+	.mge {
+		--mge-n: var(--mge-n-m, 1.12);
+		--mge-g: var(--mge-g-m, 1);
+		--mge-gap: min(var(--mge-gap-d, 36px), 16px);
+		--mge-card-w: 9999px;
+		--mge-resta: 0px;
+		--mge-gx: 0;
+		padding: 0 16px;
+	}
+	.mge__pista { margin-left: -16px; margin-right: -16px; width: calc(100% + 32px); padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; clip-path: inset(-24px 16px -40px 0); }
+	.mge__btn { width: 34px; height: 34px; }
+	.mge__btn--prev { left: 4px; }
+	.mge__btn--next { right: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mge__pista { scroll-behavior: auto; }
+	.mge-card__fila,
+	.mge-card__img img,
+	.mge__btn,
+	.mge a.mge-card__boton { transition: none; }
+}

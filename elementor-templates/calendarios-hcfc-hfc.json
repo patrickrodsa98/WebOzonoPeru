@@ -1,0 +1,282 @@
+{
+  "version": "0.4",
+  "title": "Calendarios de eliminación HCFC y HFC",
+  "type": "container",
+  "content": [
+    {
+      "id": "ec1f142",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "flex_direction": "column",
+        "flex_align_items": "center",
+        "flex_justify_content": "flex-start",
+        "flex_gap": {
+          "column": "0",
+          "row": "0",
+          "isLinked": true,
+          "unit": "px",
+          "size": 0
+        },
+        "padding": {
+          "unit": "px",
+          "top": "30",
+          "right": "20",
+          "bottom": "50",
+          "left": "20",
+          "isLinked": false
+        },
+        "padding_tablet": {
+          "unit": "px",
+          "top": "30",
+          "right": "24",
+          "bottom": "40",
+          "left": "24",
+          "isLinked": false
+        },
+        "padding_mobile": {
+          "unit": "px",
+          "top": "24",
+          "right": "14",
+          "bottom": "36",
+          "left": "14",
+          "isLinked": false
+        },
+        "background_background": "classic",
+        "background_color": "#D6EEFF",
+        "background_position": "center center",
+        "background_repeat": "no-repeat",
+        "background_size": "cover",
+        "background_overlay_background": "classic",
+        "background_overlay_color": "#BFE3FF",
+        "background_overlay_opacity": {
+          "unit": "px",
+          "size": 0.85,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "e9edab6",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Calendario de eliminación de los <span style=\"color:#1F2E9A\">hidroclorofluorocarbonos (HCFC) en el Perú</span>",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#29B6FF",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "30",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "18",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Montserrat",
+            "typography_font_weight": "700",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 28,
+              "sizes": []
+            },
+            "typography_font_size_tablet": {
+              "unit": "px",
+              "size": 24,
+              "sizes": []
+            },
+            "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 20,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.3,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "ea7a059",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<table class=\"ozono-table\"><caption class=\"ozono-sr\">Calendario de eliminación de los hidroclorofluorocarbonos (HCFC) en el Perú</caption><thead><tr><th scope=\"col\">Eliminación gradual de los HCFC</th><th scope=\"col\">Medida de control</th></tr></thead><tbody><tr><td>Promedio 2009 - 2010</td><td>Línea base</td></tr><tr><td>Para el año 2013</td><td>Congelamiento</td></tr><tr><td>Para el año 2015</td><td>Reducción del 10&nbsp;%</td></tr><tr><td>Para el año 2020</td><td>Reducción del 35&nbsp;%</td></tr><tr><td>Para el año 2025</td><td>Reducción del 67,5&nbsp;%</td></tr><tr><td>Para el año 2030</td><td>Reducción del 97,5&nbsp;%</td></tr><tr><td>Para el año 2040</td><td>Eliminación total</td></tr></tbody></table>",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "65",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "40",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 85,
+              "sizes": []
+            },
+            "_element_custom_width_tablet": {
+              "unit": "%",
+              "size": 94,
+              "sizes": []
+            },
+            "_element_custom_width_mobile": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "eb065fc",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Calendario de eliminación de los <span style=\"color:#1F2E9A\">hidrofluorocarbonos (HFC) en el Perú</span>",
+            "header_size": "h2",
+            "align": "center",
+            "title_color": "#29B6FF",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "30",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "18",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Montserrat",
+            "typography_font_weight": "700",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 28,
+              "sizes": []
+            },
+            "typography_font_size_tablet": {
+              "unit": "px",
+              "size": 24,
+              "sizes": []
+            },
+            "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 20,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.3,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "eb92b9f",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<table class=\"ozono-table\"><caption class=\"ozono-sr\">Calendario de eliminación de los hidrofluorocarbonos (HFC) en el Perú</caption><thead><tr><th scope=\"col\">Reducción gradual de los HFC</th><th scope=\"col\">Medida de control</th></tr></thead><tbody><tr><td>Promedio consumo 2020-2022</td><td>Línea base</td></tr><tr><td>Para el año 2024</td><td>Congelamiento</td></tr><tr><td>Para el año 2029</td><td>Reducción del 10&nbsp;%</td></tr><tr><td>Para el año 2035</td><td>Reducción del 30&nbsp;%</td></tr><tr><td>Para el año 2040</td><td>Reducción del 50&nbsp;%</td></tr><tr><td>Para el año 2045</td><td>Reducción del 80&nbsp;%</td></tr></tbody></table>",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": false
+            },
+            "_element_width": "initial",
+            "_element_custom_width": {
+              "unit": "%",
+              "size": 85,
+              "sizes": []
+            },
+            "_element_custom_width_tablet": {
+              "unit": "%",
+              "size": 94,
+              "sizes": []
+            },
+            "_element_custom_width_mobile": {
+              "unit": "%",
+              "size": 100,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "e961513",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<style>\n.ozono-table{width:100%;margin:0;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18);font-family:'Montserrat',sans-serif}\n.ozono-table th,.ozono-table td{border:0!important;text-align:center;line-height:1.3}\n.ozono-table th{background:#29B6FF!important;color:#fff!important;font-size:20px;font-weight:700;padding:9px 12px;box-shadow:0 2px 4px rgba(0,0,0,.15)}\n.ozono-table td{background:#fff!important;color:#111;font-size:20px;font-weight:500;padding:7px 12px}\n.ozono-table tbody tr:first-child td{padding-top:21px}\n.ozono-table tbody tr:last-child td{padding-bottom:22px}\n.ozono-table th:first-child,.ozono-table td:first-child{width:61%}\n.ozono-table th:last-child,.ozono-table td:last-child{padding-right:9%}\n.ozono-table .ozono-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n@media (max-width:1024px){\n.ozono-table th,.ozono-table td{font-size:17px}\n.ozono-table th:first-child,.ozono-table td:first-child{width:56%}\n.ozono-table th:last-child,.ozono-table td:last-child{padding-right:12px}\n}\n@media (max-width:767px){\n.ozono-table th,.ozono-table td{font-size:14px}\n.ozono-table th{padding:8px 6px}\n.ozono-table td{padding:6px 6px}\n.ozono-table tbody tr:first-child td{padding-top:14px}\n.ozono-table tbody tr:last-child td{padding-bottom:14px}\n.ozono-table th:first-child,.ozono-table td:first-child{width:54%}\n.ozono-table th:last-child,.ozono-table td:last-child{padding-right:6px}\n}\n</style>",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": true
+            }
+          },
+          "elements": []
+        }
+      ]
+    }
+  ],
+  "page_settings": []
+}

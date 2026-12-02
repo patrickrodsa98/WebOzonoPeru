@@ -1,0 +1,49 @@
+/* Panel de campos en la pantalla de edición */
+.nce-panel {
+	margin: 20px 0;
+	padding: 12px 18px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #1fa3f0;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+.nce-panel__titulo {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+.nce-campo { margin: 14px 0 0; }
+.nce-campo label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+.nce-campo input[type="text"],
+.nce-campo textarea {
+	width: 100%;
+	box-sizing: border-box;
+}
+.nce-ayuda {
+	margin: 4px 0 0;
+	color: #646970;
+	font-size: 12px;
+}
+.nce-ayuda--imagen {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+.nce-contador { float: right; font-variant-numeric: tabular-nums; }
+
+/* Campos nuevos (Ajustes) y selector de imagen */
+.nce-campo input[type="number"], .nce-campo input[type="url"], .nce-campo input[type="date"], .nce-campo select { width: 100%; box-sizing: border-box; max-width: 100%; }
+.nce-imagen__vista img { display: block; max-width: 180px; height: auto; margin-bottom: 8px; border: 1px solid #dcdcde; }
+#nce-extras .nce-fila { margin-bottom: 10px; max-width: 900px; border: 1px solid #c3c4c7; background: #fff; }
+.nce-fila__cab { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #f6f7f7; border-bottom: 1px solid #dcdcde; }
+.nce-fila__nombre { flex: 1; }
+.nce-fila__cuerpo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 12px; }
+.nce-fila__cuerpo label { display: block; font-weight: 600; }
+.nce-fila__cuerpo input[type="text"], .nce-fila__cuerpo select, .nce-fila__cuerpo textarea { width: 100%; margin-top: 4px; box-sizing: border-box; font-weight: 400; }
+.nce-fila__opciones, .nce-fila__check { grid-column: 1 / -1; }
+.nce-fila__check { font-weight: 400 !important; }

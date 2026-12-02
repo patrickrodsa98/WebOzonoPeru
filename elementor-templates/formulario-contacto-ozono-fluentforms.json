@@ -1,0 +1,168 @@
+{
+ "version": "0.4",
+ "title": "Formulario de contacto con imagen (Fluent Forms)",
+ "type": "section",
+ "content": [
+  {
+   "id": "oz00001",
+   "elType": "container",
+   "settings": {
+    "content_width": "boxed",
+    "boxed_width": {
+     "unit": "px",
+     "size": 1280,
+     "sizes": []
+    },
+    "flex_direction": "row",
+    "flex_direction_mobile": "column",
+    "flex_gap": {
+     "unit": "px",
+     "size": 0,
+     "column": "0",
+     "row": "0",
+     "isLinked": true
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "box_shadow_box_shadow_type": "yes",
+    "box_shadow_box_shadow": {
+     "horizontal": 0,
+     "vertical": 10,
+     "blur": 40,
+     "spread": 0,
+     "color": "rgba(0,0,0,0.08)"
+    },
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "flex_align_items": "stretch",
+    "overflow": "hidden",
+    "boxed_width_tablet": {
+     "unit": "px",
+     "size": 1024,
+     "sizes": []
+    },
+    "margin": {
+     "unit": "px",
+     "top": "60",
+     "right": "0",
+     "bottom": "60",
+     "left": "0",
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "oz00002",
+     "elType": "container",
+     "settings": {
+      "content_width": "full",
+      "width": {
+       "unit": "%",
+       "size": 38,
+       "sizes": []
+      },
+      "width_mobile": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "oz00003",
+       "elType": "widget",
+       "widgetType": "image",
+       "settings": {
+        "image": {
+         "url": "https://TU-SITIO.com/wp-content/uploads/2026/11/bolsa-ozono.jpg",
+         "id": ""
+        },
+        "image_size": "full",
+        "_css_classes": "ozono-img"
+       },
+       "elements": []
+      }
+     ]
+    },
+    {
+     "id": "oz00004",
+     "elType": "container",
+     "settings": {
+      "content_width": "full",
+      "width": {
+       "unit": "%",
+       "size": 62,
+       "sizes": []
+      },
+      "width_mobile": {
+       "unit": "%",
+       "size": 100,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "50",
+       "right": "60",
+       "bottom": "50",
+       "left": "60",
+       "isLinked": false
+      },
+      "padding_mobile": {
+       "unit": "px",
+       "top": "24",
+       "right": "20",
+       "bottom": "24",
+       "left": "20",
+       "isLinked": false
+      },
+      "padding_tablet": {
+       "unit": "px",
+       "top": "35",
+       "right": "30",
+       "bottom": "35",
+       "left": "30",
+       "isLinked": false
+      },
+      "flex_justify_content": "center"
+     },
+     "elements": [
+      {
+       "id": "oz00005",
+       "elType": "widget",
+       "widgetType": "html",
+       "settings": {
+        "html": "<style>.ozono-img, .ozono-img .elementor-widget-container{height:100%}\n.ozono-img img{width:100%;height:100%;min-height:460px;object-fit:cover;display:block}\n.ozono-form, .ozono-form .elementor-widget-container, .ozono-form .fluentform{width:100%;max-width:100%}\n.ozono-form .frm-fluent-form .ff-t-container{gap:24px}\n.ozono-form .fluentform .ff-el-group{margin-bottom:16px}\n.ozono-form .fluentform .ff-el-input--label label{font-family:Montserrat,sans-serif!important;font-size:15px!important;font-weight:300!important;color:#3a47a8!important;margin-bottom:6px}\n.ozono-form .fluentform .ff-el-input--label.ff-el-is-required label:after{color:#3a47a8!important}\n.ozono-form .fluentform .ff-el-form-control{background:#f6f6f6!important;border:1px solid #e3e3e3!important;border-radius:0!important;padding:12px!important;font-family:Montserrat,sans-serif!important;font-size:14px!important;color:#333!important;box-shadow:none!important;height:auto!important;width:100%}\n.ozono-form .fluentform .ff-el-form-control:focus{border-color:#3a47a8!important;background:#fff!important}\n.ozono-form .fluentform textarea.ff-el-form-control{height:140px!important;resize:vertical}\n.ozono-form .fluentform .ff-btn-submit,.ozono-form .fluentform button.ff-btn-submit{background-color:#ffe873!important;color:#1c2a7a!important;border:none!important;border-radius:0!important;padding:13px 26px!important;font-family:Montserrat,sans-serif!important;font-size:12px!important;font-weight:700!important;margin-top:10px;transition:background .2s}\n.ozono-form .fluentform .ff-btn-submit:hover{background-color:#ffd93d!important;color:#1c2a7a!important}\n.ozono-form .fluentform .ff-message-success{font-family:Montserrat,sans-serif;font-size:13px;border-radius:0}\n@media(max-width:767px){.ozono-img img{min-height:240px}}</style>"
+       },
+       "elements": []
+      },
+      {
+       "id": "oz00006",
+       "elType": "widget",
+       "widgetType": "shortcode",
+       "settings": {
+        "shortcode": "[fluentform id=\"REEMPLAZA_ID\"]",
+        "_css_classes": "ozono-form"
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "page_settings": []
+}
