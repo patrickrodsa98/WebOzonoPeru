@@ -1,0 +1,102 @@
+/* Documentos descargables - lista responsive */
+.ddc {
+	--ddc-boton: #FFE97A;
+	--ddc-boton-texto: #1F2E9A;
+	--ddc-icono: #C9EBFF;
+	--ddc-borde: #E6E8EC;
+	--ddc-tam-titulo: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	width: 100%;
+	max-width: var(--ddc-ancho, none);
+	box-sizing: border-box;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.ddc *, .ddc *::before, .ddc *::after { box-sizing: border-box; }
+
+.ddc-item {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 20px 22px;
+	background: #fff;
+	border: 1px solid var(--ddc-borde);
+}
+
+.ddc-item__icono {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 45px;
+	height: 50px;
+	background: var(--ddc-icono);
+	color: #111;
+}
+
+.ddc-item__texto { flex: 1 1 auto; min-width: 0; }
+
+.ddc .ddc-item__titulo {
+	margin: 0 !important;
+	padding: 0;
+	color: #000;
+	font-family: inherit;
+	font-size: var(--ddc-tam-titulo);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+}
+
+.ddc .ddc-item__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 8px 0 0 !important;
+	padding: 0;
+	color: #7a7f87;
+	font-size: 11px;
+	font-weight: 300;
+	line-height: 1.3;
+}
+
+.ddc a.ddc-item__boton,
+.ddc a.ddc-item__boton:visited {
+	flex: 0 0 auto;
+	display: inline-block;
+	padding: 9px 20px;
+	border: 0 !important;
+	border-radius: 2px;
+	background: var(--ddc-boton);
+	color: var(--ddc-boton-texto) !important;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none !important;
+	transition: filter .2s ease, transform .2s ease;
+}
+.ddc a.ddc-item__boton:hover,
+.ddc a.ddc-item__boton:focus-visible { filter: brightness(.95); transform: translateY(-1px); }
+.ddc a.ddc-item__boton:focus-visible { outline: 2px solid var(--ddc-boton-texto); outline-offset: 2px; }
+
+.ddc-vacio { margin: 0; padding: 16px; color: #555; text-align: center; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+	.ddc-item { padding: 18px 18px; gap: 16px; }
+}
+
+/* Celular: el botón pasa debajo y ocupa todo el ancho */
+@media (max-width: 640px) {
+	.ddc-item { flex-wrap: wrap; padding: 16px; gap: 12px 14px; }
+	.ddc-item__icono { width: 40px; height: 44px; }
+	.ddc-item__texto { flex: 1 1 calc(100% - 60px); }
+	.ddc a.ddc-item__boton { flex: 1 1 100%; padding: 11px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ddc a.ddc-item__boton { transition: none; }
+}

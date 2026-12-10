@@ -1,0 +1,72 @@
+# Translation of Plugins - MOBILOOK — Mobile View &amp; Mobile‑Friendly Test - Stable (latest release) in Spanish (Spain)
+# This file is distributed under the same license as the Plugins - MOBILOOK — Mobile View &amp; Mobile‑Friendly Test - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-22 20:50:41+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: es\n"
+"Project-Id-Version: Plugins - MOBILOOK — Mobile View &amp; Mobile‑Friendly Test - Stable (latest release)\n"
+
+#: admin/controllers/SettingsController.php:117
+msgid "Error Saving Tour closed value"
+msgstr "Error al guardar el estado de cierre del recorrido"
+
+#: admin/controllers/SettingsController.php:112
+msgid "Tour closed value saved successfully"
+msgstr "Estado de cierre del recorrido guardado correctamente"
+
+#: admin/controllers/SettingsController.php:92
+msgid "Error Saving Options"
+msgstr "Error al guardar las opciones"
+
+#: admin/controllers/SettingsController.php:87
+msgid "Saved Successfully"
+msgstr "Guardado correctamente"
+
+#. Plugin Name of the plugin
+#: mobilook.php
+msgid "MOBILOOK — Mobile View & Mobile‑Friendly Test"
+msgstr "MOBILOOK — Mobile View & Mobile‑Friendly Test"
+
+#: admin/controllers/SettingsController.php:40
+msgid "Sorry, you are not allowed to edit this page. Ask your administrator for assistance."
+msgstr "Lo siento, no tienes permisos para editar esta página. Pide ayuda a tu administrador."
+
+#: admin/controllers/SettingsController.php:36
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Lo siento, no tienes permisos para acceder a esta página."
+
+#: admin/controllers/SettingsController.php:22
+msgid "Mobilook"
+msgstr "Mobilook"
+
+#: admin/controllers/SettingsController.php:21
+msgid "Mobilook Settings"
+msgstr "Ajustes de Mobilook"
+
+#: mobilook.php:98
+msgid "Hey %1$s, %2$s Click on Allow & Continue to start optimizing your responsive design on all devices (including foldable screen phones) with MOBILOOK! Don’t waste your time checking your phone to see if your website looks properly. MOBILOOK is a time-saver and features many very helpful tools, like LinkedIn Post Inspector, and Google Mobile-Friendly Test Tool."
+msgstr "Hola %1$s,%2$s ¡Haz clic en «Permitir y continuar» para empezar a optimizar tu diseño adaptable en todos los dispositivos (incluidos los teléfonos con pantalla plegable) con MOBILOOK! No pierdas tu tiempo comprobando tu teléfono para ver si tu sitio se ve correctamente. MOBILLOK es un ahorrador de tiempo y destaca por sus muchas y muy útiles herramientas, como el inspector de entradas de LinkedIn y la herramienta de prueba de optimización para móviles de Google."
+
+#: admin/controllers/MetaboxController.php:25
+msgid "MOBILOOK - Instant Mobile Viewer [mobilook.co]"
+msgstr "MOBILOOK - Visor móvil instantáneo [mobilook.co]"
+
+#. Author URI of the plugin
+#: mobilook.php
+msgid "https://pagup.com/"
+msgstr "https://pagup.com/"
+
+#. Author of the plugin
+#: mobilook.php
+msgid "Pagup"
+msgstr "Pagup"
+
+#. Description of the plugin
+#: mobilook.php
+msgid "Instant mobile view of website (pages, posts, products) for responsive web design on phone (+ dualscreen). This plugin also offers helpful tools on each page, such as LinkedIn Post Inspector, and Google Mobile-Friendly Test Tool."
+msgstr "Vista móvil instantánea de la web (páginas, entradas, productos) para un diseño web adaptable en el teléfono (más pantalla dual). Este plugin también ofrece herramientas útiles en cada página, como el inspector de publicaciones de LinkedIn y la herramienta de prueba de optimización para móviles de Google."
