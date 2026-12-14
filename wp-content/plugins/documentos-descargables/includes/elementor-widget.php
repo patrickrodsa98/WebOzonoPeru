@@ -28,6 +28,10 @@ class DDC_Elementor_Widget extends \Elementor\Widget_Base {
 		return array( 'ddc-front' );
 	}
 
+	public function get_script_depends() {
+		return array( 'ddc-front' );
+	}
+
 	private function opciones_categoria() {
 		$op    = array( '' => 'Todas las categorías' );
 		$terms = get_terms( array( 'taxonomy' => 'ddc_categoria', 'hide_empty' => false ) );
@@ -73,6 +77,34 @@ class DDC_Elementor_Widget extends \Elementor\Widget_Base {
 				'alfabetico' => 'Alfabético',
 			),
 			'default' => 'manual',
+		) );
+
+		$this->add_control( 'por_pagina', array(
+			'label'       => 'Documentos por página',
+			'type'        => $cm::NUMBER,
+			'min'         => 0,
+			'max'         => 100,
+			'default'     => 10,
+			'description' => '0 = sin paginación. Los números de página aparecen solos si hay más documentos.',
+		) );
+
+		$this->add_control( 'descripcion', array(
+			'label'        => 'Mostrar descripción',
+			'type'         => $cm::SWITCHER,
+			'label_on'     => 'Sí',
+			'label_off'    => 'No',
+			'return_value' => 'si',
+			'default'      => 'si',
+			'description'  => 'Texto debajo del título (campo «Descripción» de cada documento).',
+		) );
+
+		$this->add_control( 'tipo', array(
+			'label'        => 'Mostrar tipo de archivo (PDF)',
+			'type'         => $cm::SWITCHER,
+			'label_on'     => 'Sí',
+			'label_off'    => 'No',
+			'return_value' => 'si',
+			'default'      => 'si',
 		) );
 
 		$this->add_control( 'peso', array(
@@ -142,12 +174,45 @@ class DDC_Elementor_Widget extends \Elementor\Widget_Base {
 			'default' => '#C9EBFF',
 		) );
 
+		$this->add_control( 'color_pag', array(
+			'label'   => 'Color de la paginación',
+			'type'    => $cm::COLOR,
+			'default' => '#29B6FF',
+		) );
+
 		$this->add_control( 'tam_titulo', array(
 			'label'   => 'Tamaño de letra del título (px)',
 			'type'    => $cm::NUMBER,
 			'min'     => 11,
+			'max'     => 40,
+			'default' => 18,
+		) );
+
+		$this->add_control( 'tam_desc', array(
+			'label'   => 'Tamaño de letra de la descripción (px)',
+			'type'    => $cm::NUMBER,
+			'min'     => 9,
 			'max'     => 30,
-			'default' => 14,
+			'step'    => 0.5,
+			'default' => 16,
+		) );
+
+		$this->add_control( 'tam_meta', array(
+			'label'   => 'Tamaño de letra de tipo, peso y fecha (px)',
+			'type'    => $cm::NUMBER,
+			'min'     => 9,
+			'max'     => 30,
+			'step'    => 0.5,
+			'default' => 16,
+		) );
+
+		$this->add_control( 'tam_boton', array(
+			'label'   => 'Tamaño de letra del botón (px)',
+			'type'    => $cm::NUMBER,
+			'min'     => 9,
+			'max'     => 30,
+			'step'    => 0.5,
+			'default' => 16,
 		) );
 
 		$this->end_controls_section();
@@ -159,6 +224,9 @@ class DDC_Elementor_Widget extends \Elementor\Widget_Base {
 			'categoria'   => isset( $s['categoria'] ) ? $s['categoria'] : '',
 			'cantidad'    => ! empty( $s['cantidad'] ) ? (int) $s['cantidad'] : 20,
 			'orden'       => isset( $s['orden'] ) ? $s['orden'] : 'manual',
+			'por_pagina'  => isset( $s['por_pagina'] ) && '' !== $s['por_pagina'] ? (int) $s['por_pagina'] : 10,
+			'descripcion' => ( isset( $s['descripcion'] ) && 'si' === $s['descripcion'] ) ? 'si' : 'no',
+			'tipo'        => ( isset( $s['tipo'] ) && 'si' === $s['tipo'] ) ? 'si' : 'no',
 			'peso'        => ( isset( $s['peso'] ) && 'si' === $s['peso'] ) ? 'si' : 'no',
 			'fecha'       => ( isset( $s['fecha'] ) && 'si' === $s['fecha'] ) ? 'si' : 'no',
 			'boton'       => isset( $s['boton'] ) ? $s['boton'] : 'Descargar',
@@ -167,7 +235,11 @@ class DDC_Elementor_Widget extends \Elementor\Widget_Base {
 			'color_boton' => isset( $s['color_boton'] ) ? $s['color_boton'] : '',
 			'color_texto' => isset( $s['color_texto'] ) ? $s['color_texto'] : '',
 			'color_icono' => isset( $s['color_icono'] ) ? $s['color_icono'] : '',
-			'tam_titulo'  => ! empty( $s['tam_titulo'] ) ? (int) $s['tam_titulo'] : 14,
+			'color_pag'   => isset( $s['color_pag'] ) ? $s['color_pag'] : '',
+			'tam_titulo'  => ! empty( $s['tam_titulo'] ) ? (float) $s['tam_titulo'] : 18,
+			'tam_desc'    => ! empty( $s['tam_desc'] ) ? (float) $s['tam_desc'] : 16,
+			'tam_meta'    => ! empty( $s['tam_meta'] ) ? (float) $s['tam_meta'] : 16,
+			'tam_boton'   => ! empty( $s['tam_boton'] ) ? (float) $s['tam_boton'] : 16,
 		) );
 	}
 }

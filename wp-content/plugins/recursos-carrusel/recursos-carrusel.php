@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Infografías descargables
- * Description: Carrusel responsive de infografías descargables. Cada tarjeta muestra una imagen, el título y dos botones: "Ver" (abre un enlace) y "Descargar" (baja un archivo). Incluye shortcode [recursos_carrusel] y widget de Elementor.
- * Version: 1.0.0
+ * Description: Carrusel responsive de infografías descargables. Cada tarjeta muestra una imagen, el título y dos botones: "Ver" (abre la imagen en una ventana emergente) y "Descargar" (baja un archivo). Incluye shortcode [recursos_carrusel] y widget de Elementor.
+ * Version: 1.1.0
  * Requires at least: 5.8
  * Requires PHP: 7.2
  * Text Domain: recursos-carrusel
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RCS_VERSION', '1.0.0' );
+define( 'RCS_VERSION', '1.1.0' );
 define( 'RCS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'RCS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -89,7 +89,7 @@ function rcs_metabox( $post ) {
 	<div class="rcs-campo">
 		<label for="rcs_ver">Enlace de «Ver»</label>
 		<input type="url" id="rcs_ver" name="rcs_ver" value="<?php echo esc_attr( $ver ); ?>" placeholder="https://…">
-		<p class="description">Página o documento que se abre en una pestaña nueva. Si lo dejas vacío, no se muestra el botón «Ver».</p>
+		<p class="description">Opcional. Si lo dejas vacío, «Ver» abre la imagen de la infografía en una ventana emergente. Si pones el enlace de una imagen, se abre esa imagen en la ventana; si es una página o un PDF, se abre en una pestaña nueva.</p>
 	</div>
 	<div class="rcs-campo">
 		<label for="rcs_archivo">Archivo de «Descargar»</label>
@@ -207,6 +207,7 @@ function rcs_defaults() {
 		'color_desc'        => '',
 		'color_desc_texto'  => '',
 		'tam_titulo'        => 15,
+		'ver_popup'         => 'si',
 	);
 }
 
@@ -269,6 +270,8 @@ function rcs_html( $args = array() ) {
 		}
 	}
 
+	$popup = in_array( strtolower( (string) $a['ver_popup'] ), array( 'si', 'sí', 'yes', 'true', '1', 'on' ), true );
+
 	$flecha = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
 	$html  = '<section class="rcs" data-rcs style="' . esc_attr( $st ) . '">';
@@ -282,14 +285,26 @@ function rcs_html( $args = array() ) {
 		$archivo = trim( (string) get_post_meta( $r->ID, 'rcs_archivo', true ) );
 		$img     = has_post_thumbnail( $r ) ? get_the_post_thumbnail( $r, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => $titulo ) ) : '';
 
+		// Botón «Ver»: ventana con la imagen (o enlace normal si apunta a una página o PDF).
+		$ver_img = '';
+		if ( $popup ) {
+			$ruta = '' !== $ver ? (string) wp_parse_url( $ver, PHP_URL_PATH ) : '';
+			if ( '' === $ver ) {
+				$ver_img = (string) get_the_post_thumbnail_url( $r, 'full' );
+			} elseif ( preg_match( '/\.(jpe?g|png|gif|webp|avif|svg)$/i', $ruta ) ) {
+				$ver_img = $ver;
+			}
+		}
+		$ver_href = '' !== $ver_img ? $ver_img : $ver;
+
 		$html .= '<article class="rcs-card">';
 		$html .= '<div class="rcs-card__img">' . $img . '</div>';
 		$html .= '<div class="rcs-card__cuerpo">';
 		$html .= '<h3 class="rcs-card__titulo">' . esc_html( $titulo ) . '</h3>';
-		if ( '' !== $ver || '' !== $archivo ) {
+		if ( '' !== $ver_href || '' !== $archivo ) {
 			$html .= '<div class="rcs-card__botones">';
-			if ( '' !== $ver ) {
-				$html .= '<a class="rcs-card__boton rcs-card__boton--ver" href="' . esc_url( $ver ) . '" target="_blank" rel="noopener noreferrer">Ver</a>';
+			if ( '' !== $ver_href ) {
+				$html .= '<a class="rcs-card__boton rcs-card__boton--ver" href="' . esc_url( $ver_href ) . '" target="_blank" rel="noopener noreferrer"' . ( '' !== $ver_img ? ' data-rcs-ver="' . esc_url( $ver_img ) . '" data-rcs-titulo="' . esc_attr( $titulo ) . '"' : '' ) . '>Ver</a>';
 			}
 			if ( '' !== $archivo ) {
 				$html .= '<a class="rcs-card__boton rcs-card__boton--desc" href="' . esc_url( $archivo ) . '" download target="_blank" rel="noopener noreferrer">Descargar</a>';
@@ -345,6 +360,7 @@ function rcs_pagina_ayuda() {
 			<li><code>ancho="1200"</code> · <code>espacio="18"</code> · <code>ancho_tarjeta="235"</code> — ancho máximo de la caja, espacio entre tarjetas y ancho de cada tarjeta en computadora (px).</li>
 			<li><code>color_ver="#FFEB7F"</code> · <code>color_ver_texto="#1F2E9A"</code> · <code>color_desc="#D9D9D9"</code> · <code>color_desc_texto="#1F2E9A"</code></li>
 			<li><code>tam_titulo="15"</code> — tamaño de letra del título (px).</li>
+			<li><code>ver_popup="si"</code> — «Ver» abre la imagen en una ventana emergente; con <code>"no"</code> solo abre el enlace de «Ver» en una pestaña nueva.</li>
 		</ul>
 	</div>
 	<?php

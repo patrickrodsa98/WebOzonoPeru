@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Documentos descargables
- * Description: Lista de documentos descargables (icono, título, tipo, peso, fecha y botón «Descargar») con 3 categorías: Normativa, Norma Técnica Peruana y Guías e instructivos. Incluye shortcode [documentos_descargables] y widget de Elementor con filtro por categoría.
- * Version: 1.0.0
+ * Description: Lista de documentos descargables (icono, título, descripción, tipo, peso, fecha y botón «Descargar») con paginación y 3 categorías: Normativa, Norma Técnica Peruana y Guías e instructivos. Incluye shortcode [documentos_descargables] y widget de Elementor con filtro por categoría.
+ * Version: 1.1.0
  * Requires at least: 5.8
  * Requires PHP: 7.2
  * Text Domain: documentos-descargables
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DDC_VERSION', '1.0.0' );
+define( 'DDC_VERSION', '1.1.0' );
 define( 'DDC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DDC_URL', plugin_dir_url( __FILE__ ) );
 
@@ -113,6 +113,7 @@ function ddc_metabox( $post ) {
 	$archivo = get_post_meta( $post->ID, 'ddc_archivo', true );
 	$peso    = get_post_meta( $post->ID, 'ddc_peso', true );
 	$fecha   = get_post_meta( $post->ID, 'ddc_fecha', true );
+	$desc    = get_post_meta( $post->ID, 'ddc_descripcion', true );
 	$terms   = get_terms( array( 'taxonomy' => 'ddc_categoria', 'hide_empty' => false ) );
 	$actual  = wp_get_object_terms( $post->ID, 'ddc_categoria', array( 'fields' => 'ids' ) );
 	$actual  = ( ! is_wp_error( $actual ) && $actual ) ? (int) $actual[0] : 0;
@@ -120,7 +121,7 @@ function ddc_metabox( $post ) {
 	<style>
 		.ddc-campo { margin: 0 0 18px; }
 		.ddc-campo > label, .ddc-campo > .ddc-etq { display: block; margin-bottom: 4px; font-weight: 600; }
-		.ddc-campo input[type=url], .ddc-campo input[type=text] { width: 100%; }
+		.ddc-campo input[type=url], .ddc-campo input[type=text], .ddc-campo textarea { width: 100%; }
 		.ddc-fila { display: flex; gap: 8px; align-items: center; }
 		.ddc-fila input { flex: 1; }
 		.ddc-campo .description { margin: 4px 0 0; }
@@ -134,6 +135,11 @@ function ddc_metabox( $post ) {
 			<?php endforeach; endif; ?>
 		</div>
 		<p class="description">Elige en cuál de las listas aparecerá este documento.</p>
+	</div>
+	<div class="ddc-campo">
+		<label for="ddc_descripcion">Descripción (opcional)</label>
+		<textarea id="ddc_descripcion" name="ddc_descripcion" rows="3" placeholder="Ej.: Estableció las disposiciones para la aplicación del Protocolo de Montreal…"><?php echo esc_textarea( $desc ); ?></textarea>
+		<p class="description">Texto corto que aparece debajo del título (útil en Normativa y Norma Técnica Peruana). Si lo dejas vacío, no se muestra nada.</p>
 	</div>
 	<div class="ddc-campo">
 		<label for="ddc_archivo">Archivo de «Descargar»</label>
@@ -207,6 +213,8 @@ add_action( 'save_post_ddc_documento', function ( $id ) {
 	update_post_meta( $id, 'ddc_peso', isset( $_POST['ddc_peso'] ) ? sanitize_text_field( wp_unslash( $_POST['ddc_peso'] ) ) : '' );
 	update_post_meta( $id, 'ddc_peso_auto', ddc_peso_de_url( $archivo ) );
 
+	update_post_meta( $id, 'ddc_descripcion', isset( $_POST['ddc_descripcion'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ddc_descripcion'] ) ) : '' );
+
 	$f = isset( $_POST['ddc_fecha'] ) ? sanitize_text_field( wp_unslash( $_POST['ddc_fecha'] ) ) : '';
 	update_post_meta( $id, 'ddc_fecha', preg_match( '/^\d{4}-\d{2}-\d{2}$/', $f ) ? $f : '' );
 
@@ -251,6 +259,7 @@ add_action( 'pre_get_posts', function ( $q ) {
  * ---------------------------------------------------------------- */
 add_action( 'init', function () {
 	wp_register_style( 'ddc-front', DDC_URL . 'assets/front.css', array(), DDC_VERSION );
+	wp_register_script( 'ddc-front', DDC_URL . 'assets/front.js', array(), DDC_VERSION, true );
 } );
 
 /* ------------------------------------------------------------------
@@ -261,6 +270,9 @@ function ddc_defaults() {
 		'categoria'   => '',
 		'cantidad'    => 20,
 		'orden'       => 'manual',
+		'por_pagina'  => 10,
+		'descripcion' => 'si',
+		'tipo'        => 'si',
 		'peso'        => 'si',
 		'fecha'       => 'si',
 		'boton'       => 'Descargar',
@@ -269,7 +281,11 @@ function ddc_defaults() {
 		'color_boton' => '',
 		'color_texto' => '',
 		'color_icono' => '',
-		'tam_titulo'  => 14,
+		'color_pag'   => '',
+		'tam_titulo'  => 18,
+		'tam_desc'    => 16,
+		'tam_meta'    => 16,
+		'tam_boton'   => 16,
 	);
 }
 
@@ -321,13 +337,17 @@ function ddc_html( $args = array() ) {
 	}
 
 	wp_enqueue_style( 'ddc-front' );
+	wp_enqueue_script( 'ddc-front' );
 
 	$q = new WP_Query( $qa );
 	if ( ! $q->have_posts() ) {
 		return current_user_can( 'edit_posts' ) ? '<p class="ddc-vacio">No hay documentos en esta categoría todavía. Créalos en el menú «Documentos descargables».</p>' : '';
 	}
 
-	$st = '--ddc-tam-titulo:' . max( 11, min( 30, (int) $a['tam_titulo'] ) ) . 'px;';
+	$st  = '--ddc-tam-titulo:' . max( 11, min( 40, (float) $a['tam_titulo'] ) ) . 'px;';
+	$st .= '--ddc-tam-desc:' . max( 9, min( 30, (float) $a['tam_desc'] ) ) . 'px;';
+	$st .= '--ddc-tam-meta:' . max( 9, min( 30, (float) $a['tam_meta'] ) ) . 'px;';
+	$st .= '--ddc-tam-boton:' . max( 9, min( 30, (float) $a['tam_boton'] ) ) . 'px;';
 	if ( (int) $a['ancho'] > 0 ) {
 		$st .= '--ddc-ancho:' . max( 280, min( 2400, (int) $a['ancho'] ) ) . 'px;';
 	}
@@ -335,6 +355,7 @@ function ddc_html( $args = array() ) {
 		'--ddc-boton'       => $a['color_boton'],
 		'--ddc-boton-texto' => $a['color_texto'],
 		'--ddc-icono'       => $a['color_icono'],
+		'--ddc-pag'         => $a['color_pag'],
 	);
 	foreach ( $vars as $nombre => $valor ) {
 		$hex = sanitize_hex_color( (string) $valor );
@@ -345,31 +366,40 @@ function ddc_html( $args = array() ) {
 
 	$icono = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h6M9 9.5h2"/></svg>';
 
+	$mostrar_desc  = ddc_si( $a['descripcion'] );
+	$mostrar_tipo  = ddc_si( $a['tipo'] );
 	$mostrar_peso  = ddc_si( $a['peso'] );
+	$por_pagina    = max( 0, min( 100, (int) $a['por_pagina'] ) );
+	$paginar       = $por_pagina > 0 && count( $q->posts ) > $por_pagina;
 	$mostrar_fecha = ddc_si( $a['fecha'] );
 	$nueva         = ddc_si( $a['nueva'] );
 	$texto_boton   = '' !== trim( (string) $a['boton'] ) ? $a['boton'] : 'Descargar';
 
-	$html = '<section class="ddc" style="' . esc_attr( $st ) . '">';
-	foreach ( $q->posts as $d ) {
+	$html = '<section class="ddc' . ( $paginar ? ' ddc--pag' : '' ) . '" style="' . esc_attr( $st ) . '"' . ( $paginar ? ' data-por-pagina="' . (int) $por_pagina . '"' : '' ) . '>';
+	foreach ( $q->posts as $i => $d ) {
 		$titulo  = get_the_title( $d );
 		$archivo = trim( (string) get_post_meta( $d->ID, 'ddc_archivo', true ) );
 
 		$meta = array();
 		if ( '' !== $archivo ) {
-			$ext = strtoupper( pathinfo( (string) wp_parse_url( $archivo, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
-			$tipo = $ext;
+			$tipo = array();
+			if ( $mostrar_tipo ) {
+				$ext = strtoupper( pathinfo( (string) wp_parse_url( $archivo, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+				if ( '' !== $ext ) {
+					$tipo[] = $ext;
+				}
+			}
 			if ( $mostrar_peso ) {
 				$peso = trim( (string) get_post_meta( $d->ID, 'ddc_peso', true ) );
 				if ( '' === $peso ) {
 					$peso = trim( (string) get_post_meta( $d->ID, 'ddc_peso_auto', true ) );
 				}
 				if ( '' !== $peso ) {
-					$tipo = trim( $tipo . ' ' . $peso );
+					$tipo[] = $peso;
 				}
 			}
-			if ( '' !== $tipo ) {
-				$meta[] = '<span>' . esc_html( $tipo ) . '</span>';
+			if ( $tipo ) {
+				$meta[] = '<span>' . esc_html( implode( ' ', $tipo ) ) . '</span>';
 			}
 		}
 		if ( $mostrar_fecha ) {
@@ -379,10 +409,15 @@ function ddc_html( $args = array() ) {
 				$meta[] = '<span>Actualizado ' . esc_html( ddc_fecha_corta( $ts ) ) . '</span>';
 			}
 		}
+		$desc = $mostrar_desc ? trim( (string) get_post_meta( $d->ID, 'ddc_descripcion', true ) ) : '';
 
-		$html .= '<article class="ddc-item">';
+		$oculto = ( $paginar && $i >= $por_pagina ) ? ' hidden' : '';
+		$html .= '<article class="ddc-item"' . $oculto . '>';
 		$html .= '<div class="ddc-item__icono">' . $icono . '</div>';
 		$html .= '<div class="ddc-item__texto"><h3 class="ddc-item__titulo">' . esc_html( $titulo ) . '</h3>';
+		if ( '' !== $desc ) {
+			$html .= '<p class="ddc-item__desc">' . esc_html( $desc ) . '</p>';
+		}
 		if ( $meta ) {
 			$html .= '<p class="ddc-item__meta">' . implode( '', $meta ) . '</p>';
 		}
@@ -391,6 +426,9 @@ function ddc_html( $args = array() ) {
 			$html .= '<a class="ddc-item__boton" href="' . esc_url( $archivo ) . '" download' . ( $nueva ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . esc_html( $texto_boton ) . '</a>';
 		}
 		$html .= '</article>';
+	}
+	if ( $paginar ) {
+		$html .= '<noscript><style>.ddc .ddc-item[hidden]{display:flex!important}</style></noscript>';
 	}
 	$html .= '</section>';
 
@@ -436,11 +474,19 @@ function ddc_pagina_ayuda() {
 		<ul style="list-style:disc;margin-left:22px">
 			<li><code>categoria=""</code> — vacío muestra todas; se pueden separar varias con coma.</li>
 			<li><code>cantidad="20"</code> · <code>orden="manual"</code> (también <code>recientes</code>, <code>antiguos</code>, <code>alfabetico</code>).</li>
+			<li><code>por_pagina="10"</code> — documentos por página (0 = sin paginación). Los números y la flecha aparecen solos si hay más documentos.</li>
+			<li><code>descripcion="si"</code> / <code>"no"</code> — texto debajo del título (campo «Descripción» de cada documento).</li>
+			<li><code>tipo="si"</code> / <code>"no"</code> — mostrar u ocultar «PDF».</li>
 			<li><code>peso="si"</code> / <code>peso="no"</code> — mostrar u ocultar el peso del archivo.</li>
 			<li><code>fecha="si"</code> / <code>fecha="no"</code> — mostrar u ocultar «Actualizado …».</li>
 			<li><code>boton="Descargar"</code> — texto del botón · <code>nueva="si"</code> — abrir en pestaña nueva.</li>
 			<li><code>ancho="900"</code> — ancho máximo en px (0 = todo el ancho disponible).</li>
-			<li><code>color_boton="#FFE97A"</code> · <code>color_texto="#1F2E9A"</code> · <code>color_icono="#C9EBFF"</code> · <code>tam_titulo="14"</code></li>
+			<li><code>color_boton="#FFE97A"</code> · <code>color_texto="#1F2E9A"</code> · <code>color_icono="#C9EBFF"</code> · <code>color_pag="#29B6FF"</code></li>
+			<li>Tamaños de letra en px (fuente Montserrat): <code>tam_titulo="18"</code> · <code>tam_desc="16"</code> · <code>tam_meta="16"</code> · <code>tam_boton="16"</code></li>
+		</ul>
+		<p><strong>Ejemplo para Normativa y Norma Técnica Peruana</strong> (con descripción, sin tipo/peso/fecha):</p>
+		<ul style="list-style:disc;margin-left:22px">
+			<li><code>[documentos_descargables categoria="normativa" tipo="no" peso="no" fecha="no" por_pagina="3"]</code></li>
 		</ul>
 	</div>
 	<?php

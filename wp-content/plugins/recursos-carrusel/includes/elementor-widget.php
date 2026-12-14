@@ -81,6 +81,15 @@ class RCS_Elementor_Widget extends \Elementor\Widget_Base {
 			'default' => 1,
 		) );
 
+		$this->add_control( 'ver_popup', array(
+			'label'        => 'El botón «Ver» abre la imagen en una ventana',
+			'type'         => $cm::SWITCHER,
+			'label_on'     => 'Sí',
+			'label_off'    => 'No',
+			'return_value' => 'si',
+			'default'      => 'si',
+		) );
+
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'rcs_estilo', array(
@@ -164,6 +173,7 @@ class RCS_Elementor_Widget extends \Elementor\Widget_Base {
 			'color_desc'       => isset( $s['color_desc'] ) ? $s['color_desc'] : '',
 			'color_desc_texto' => isset( $s['color_desc_texto'] ) ? $s['color_desc_texto'] : '',
 			'tam_titulo'       => ! empty( $s['tam_titulo'] ) ? (int) $s['tam_titulo'] : 15,
+			'ver_popup'        => ( isset( $s['ver_popup'] ) && 'si' === $s['ver_popup'] ) ? 'si' : 'no',
 		) );
 	}
 }

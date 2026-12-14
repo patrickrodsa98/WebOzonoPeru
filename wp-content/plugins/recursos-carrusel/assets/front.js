@@ -38,6 +38,64 @@
 		}
 	}, true);
 
+	// Ventana emergente con la imagen («Ver»)
+	var pop, popImg, popTit, popCerrar, ultimo;
+
+	function crearPop() {
+		if (pop) { return; }
+		pop = document.createElement('div');
+		pop.className = 'rcs-pop';
+		pop.hidden = true;
+		pop.setAttribute('role', 'dialog');
+		pop.setAttribute('aria-modal', 'true');
+		pop.setAttribute('aria-label', 'Infografía');
+		pop.innerHTML = '<figure class="rcs-pop__caja">' +
+			'<button type="button" class="rcs-pop__cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+			'<img class="rcs-pop__img" alt="">' +
+			'<figcaption class="rcs-pop__titulo"></figcaption></figure>';
+		document.body.appendChild(pop);
+		popImg = pop.querySelector('.rcs-pop__img');
+		popTit = pop.querySelector('.rcs-pop__titulo');
+		popCerrar = pop.querySelector('.rcs-pop__cerrar');
+		popCerrar.addEventListener('click', cerrarPop);
+		pop.addEventListener('click', function (e) {
+			if (e.target === pop || e.target.closest('.rcs-pop__cerrar')) { return cerrarPop(); }
+			if (!e.target.closest('.rcs-pop__img') && !e.target.closest('.rcs-pop__titulo')) { cerrarPop(); }
+		});
+	}
+
+	function abrirPop(src, titulo, origen) {
+		crearPop();
+		ultimo = origen;
+		popImg.src = src;
+		popImg.alt = titulo || '';
+		popTit.textContent = titulo || '';
+		pop.hidden = false;
+		document.body.classList.add('rcs-pop-abierto');
+		popCerrar.focus();
+	}
+
+	function cerrarPop() {
+		if (!pop || pop.hidden) { return; }
+		pop.hidden = true;
+		popImg.removeAttribute('src');
+		document.body.classList.remove('rcs-pop-abierto');
+		if (ultimo && ultimo.focus) { ultimo.focus(); }
+	}
+
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest ? e.target.closest('a[data-rcs-ver]') : null;
+		if (!a) { return; }
+		e.preventDefault();
+		abrirPop(a.getAttribute('data-rcs-ver'), a.getAttribute('data-rcs-titulo'), a);
+	});
+
+	document.addEventListener('keydown', function (e) {
+		if (!pop || pop.hidden) { return; }
+		if (e.key === 'Escape') { cerrarPop(); }
+		if (e.key === 'Tab') { e.preventDefault(); popCerrar.focus(); }
+	});
+
 	var tmr;
 	window.addEventListener('resize', function () {
 		clearTimeout(tmr);

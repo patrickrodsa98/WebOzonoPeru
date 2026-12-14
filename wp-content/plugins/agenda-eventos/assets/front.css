@@ -1,0 +1,163 @@
+/* Agenda de eventos - sin fondo propio: se coloca sobre el fondo de la sección */
+.age {
+	--age-texto: #fff;
+	--age-caja: #FFE97A;
+	--age-dia: #1F2E9A;
+	--age-tam-mes: 22px;
+	--age-tam-dia: 28px;
+	--age-tam-titulo: 18px;
+	--age-tam-meta: 15px;
+	width: 100%;
+	max-width: var(--age-ancho, none);
+	color: var(--age-texto);
+	box-sizing: border-box;
+	font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.age *, .age *::before, .age *::after { box-sizing: border-box; }
+
+/* Sin JavaScript: los grupos se ven uno debajo de otro */
+.age__pista:focus-visible { outline: 2px solid var(--age-caja); outline-offset: 4px; }
+.age__pag + .age__pag { margin-top: 45px; }
+
+/* Con JavaScript: un solo grupo visible; los demás se apilan en la misma celda y cambian con un fundido */
+.age--js .age__pista { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; touch-action: pan-y; }
+.age--js .age__pag {
+	grid-area: 1 / 1;
+	min-width: 0;
+	margin-top: 0;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(14px);
+	transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+}
+.age--js .age__pag.is-activa {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition: opacity .35s ease, transform .35s ease, visibility 0s;
+}
+
+.age .age__mes {
+	margin: 0 0 23px !important;
+	padding: 0;
+	color: var(--age-texto);
+	font-family: inherit;
+	font-size: var(--age-tam-mes);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+}
+.age__pag > .age-item + .age__mes { margin-top: 46px !important; }
+
+.age-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 18px;
+	min-height: 61px;
+}
+.age-item + .age-item { margin-top: 45px; }
+
+.age-item__dia {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: calc(var(--age-tam-dia) * 2.45);
+	height: calc(var(--age-tam-dia) * 2.2);
+	min-width: 56px;
+	min-height: 52px;
+	background: var(--age-caja);
+	color: var(--age-dia);
+	font-size: var(--age-tam-dia);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.age-item__texto { flex: 1 1 auto; min-width: 0; }
+
+.age .age-item__titulo {
+	margin: 0 !important;
+	padding: 0;
+	color: var(--age-texto);
+	font-family: inherit;
+	font-size: var(--age-tam-titulo);
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: 0;
+	text-transform: none;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+.age .age-item__titulo a,
+.age .age-item__titulo a:visited { color: inherit !important; text-decoration: none !important; }
+.age .age-item__titulo a:hover,
+.age .age-item__titulo a:focus-visible { text-decoration: underline !important; text-underline-offset: 3px; }
+
+.age .age-item__meta {
+	margin: 13px 0 0 !important;
+	padding: 0;
+	color: var(--age-texto);
+	font-family: inherit;
+	font-size: var(--age-tam-meta);
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.age .age-vacio { margin: 0; padding: 8px 0; color: var(--age-texto); font-size: var(--age-tam-titulo); font-weight: 300; }
+
+/* Puntos (solo si hay más de un grupo) */
+.age--dots { position: relative; }
+.age:not(.age--js) .age__dots { display: none; }
+.age__dots { display: flex; gap: 4px; }
+.age .age__dot {
+	width: 22px;
+	height: 22px;
+	padding: 6px;
+	border: 0 !important;
+	border-radius: 11px;
+	background: rgba(255, 255, 255, .55) content-box !important;
+	cursor: pointer;
+	box-shadow: none;
+	transition: width .25s ease, height .25s ease, background-color .25s ease;
+}
+.age .age__dot:hover { background: #fff content-box !important; }
+.age .age__dot:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+/* Puntos debajo de la lista */
+.age--dots-aba .age__dots { flex-wrap: wrap; margin-top: 22px; }
+.age--dots-aba .age__dot[aria-current="true"] { width: 38px; background: var(--age-caja) content-box !important; }
+
+/* Puntos al extremo derecho, en vertical y centrados */
+.age--dots-der { padding-right: 52px; }
+.age--dots-der .age__dots {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	flex-direction: column;
+	align-items: center;
+	transform: translateY(-50%);
+}
+.age--dots-der .age__dot[aria-current="true"] { height: 38px; background: var(--age-caja) content-box !important; }
+
+/* Celular */
+@media (max-width: 640px) {
+	.age .age__mes { font-size: calc(var(--age-tam-mes) * .9); }
+	.age--dots-der { padding-right: 36px; }
+	.age .age__dot { width: 20px; height: 20px; padding: 5px; }
+	.age-item { gap: 14px; }
+	.age-item + .age-item { margin-top: 34px; }
+	.age__pag > .age-item + .age__mes { margin-top: 34px !important; }
+	.age .age__mes { margin-bottom: 20px !important; }
+	.age-item__dia { width: calc(var(--age-tam-dia) * 2.1); height: calc(var(--age-tam-dia) * 2); min-width: 52px; min-height: 48px; }
+	.age .age-item__titulo { font-size: calc(var(--age-tam-titulo) * .92); }
+	.age .age-item__meta { font-size: calc(var(--age-tam-meta) * .92); margin-top: 10px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.age--js .age__pag { transform: none; transition: none; }
+	.age .age__dot { transition: none; }
+}

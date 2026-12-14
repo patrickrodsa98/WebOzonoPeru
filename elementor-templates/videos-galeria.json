@@ -1,0 +1,134 @@
+{
+  "version": "0.4",
+  "title": "Videos (YouTube y Drive)",
+  "type": "container",
+  "content": [
+    {
+      "id": "b81d4f2",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": {
+          "unit": "px",
+          "size": 1280,
+          "sizes": []
+        },
+        "flex_direction": "column",
+        "flex_align_items": "stretch",
+        "flex_gap": {
+          "column": "0",
+          "row": "0",
+          "isLinked": true,
+          "unit": "px",
+          "size": 0
+        },
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "padding": {
+          "unit": "px",
+          "top": "40",
+          "right": "20",
+          "bottom": "70",
+          "left": "20",
+          "isLinked": false
+        },
+        "padding_tablet": {
+          "unit": "px",
+          "top": "30",
+          "right": "30",
+          "bottom": "50",
+          "left": "30",
+          "isLinked": false
+        },
+        "padding_mobile": {
+          "unit": "px",
+          "top": "24",
+          "right": "20",
+          "bottom": "40",
+          "left": "20",
+          "isLinked": false
+        }
+      },
+      "elements": [
+        {
+          "id": "f63d4f9",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+            "title": "Videos",
+            "header_size": "h2",
+            "align": "left",
+            "title_color": "#1F2E9A",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "50",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_tablet": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "36",
+              "left": "0",
+              "isLinked": false
+            },
+            "_margin_mobile": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "24",
+              "left": "0",
+              "isLinked": false
+            },
+            "typography_typography": "custom",
+            "typography_font_family": "Montserrat",
+            "typography_font_weight": "700",
+            "typography_font_size": {
+              "unit": "px",
+              "size": 44,
+              "sizes": []
+            },
+            "typography_font_size_tablet": {
+              "unit": "px",
+              "size": 36,
+              "sizes": []
+            },
+            "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 28,
+              "sizes": []
+            },
+            "typography_line_height": {
+              "unit": "em",
+              "size": 1.2,
+              "sizes": []
+            }
+          },
+          "elements": []
+        },
+        {
+          "id": "a7c3e91",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<style>\n.ovg{--ovg-azul:#1F2E9A;--ovg-claro:#C9EBFF;--ovg-texto:#111;--ovg-gris:#6b7280;--ovg-sombra:0 6px 24px rgba(20,30,80,.12);width:100%;font-family:\"Montserrat\",\"Segoe UI\",system-ui,-apple-system,sans-serif;box-sizing:border-box}\n.ovg *,.ovg *::before,.ovg *::after{box-sizing:border-box}\n.ovg>ul.ovg-datos{margin:0;padding:0;list-style:none}\n.ovg.ovg--js>ul.ovg-datos{display:none}\n.ovg__grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}\n\n/* Video principal */\n.ovg__principal{background:#fff;box-shadow:var(--ovg-sombra);overflow:hidden}\n.ovg__escena{position:relative;aspect-ratio:16/9;background:var(--ovg-claro);overflow:hidden}\n.ovg__escena iframe,.ovg__escena video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}\n.ovg__portada{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0!important;border-radius:0;background:var(--ovg-claro)!important;cursor:pointer;overflow:hidden}\n.ovg__portada img,.ovg__mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.ovg__play{position:absolute;top:50%;left:50%;display:block;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s ease}\n.ovg__play::before{content:\"\";position:absolute;top:50%;left:50%;margin:-11px 0 0 -7px;border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent var(--ovg-azul)}\n.ovg__portada:hover .ovg__play,.ovg__portada:focus-visible .ovg__play{transform:scale(1.08)}\n.ovg__portada:focus-visible{outline:3px solid var(--ovg-azul);outline-offset:-3px}\n.ovg__dur{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:3px;background:rgba(0,0,0,.78);color:#fff;font-size:11px;font-weight:600;line-height:1.5}\n.ovg__dur:empty{display:none}\n.ovg__info{padding:24px 26px 28px}\n.ovg .ovg__titulo{margin:0!important;color:var(--ovg-texto);font-family:inherit;font-size:19px;font-weight:600;line-height:1.35;text-align:left;letter-spacing:0;text-transform:none}\n.ovg .ovg__desc{margin:12px 0 0!important;color:var(--ovg-gris);font-family:inherit;font-size:13px;font-weight:300;line-height:1.6;text-align:left}\n.ovg .ovg__desc:empty{display:none}\n\n/* Lista */\n.ovg__lista{display:flex;flex-direction:column;gap:14px;max-height:var(--ovg-alto,none);overflow-y:auto;padding:2px 6px 8px 2px;scrollbar-width:thin}\n.ovg .ovg__item{display:flex;align-items:center;gap:16px;width:100%;padding:8px;border:0!important;border-radius:0;background:transparent!important;color:inherit;font-family:inherit;text-align:left;cursor:pointer;box-shadow:none;transition:box-shadow .2s ease,background-color .2s ease}\n.ovg .ovg__item:hover,.ovg .ovg__item:focus-visible,.ovg .ovg__item[aria-current=\"true\"]{background:#fff!important;box-shadow:var(--ovg-sombra)}\n.ovg .ovg__item:focus-visible{outline:2px solid var(--ovg-azul);outline-offset:2px}\n.ovg__mini{position:relative;flex:0 0 38%;max-width:140px;aspect-ratio:3/2;background:var(--ovg-claro);overflow:hidden}\n.ovg__mini .ovg__play{width:30px;height:30px;margin:-15px 0 0 -15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.ovg__mini .ovg__play::before{margin:-5px 0 0 -3px;border-width:5px 0 5px 8px}\n.ovg__txt{flex:1 1 auto;min-width:0}\n.ovg__t{display:block;color:var(--ovg-azul);font-size:13.5px;font-weight:500;line-height:1.35}\n.ovg__meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;color:var(--ovg-gris);font-size:11px;font-weight:300;line-height:1.3}\n\n/* Tablet y celular: una sola columna */\n@media (max-width:900px){\n.ovg__grid{grid-template-columns:minmax(0,1fr);gap:20px}\n.ovg__lista{max-height:none;overflow:visible;padding:2px}\n.ovg__info{padding:20px 20px 24px}\n.ovg .ovg__titulo{font-size:17px}\n}\n@media (max-width:560px){\n.ovg__play{width:60px;height:60px;margin:-30px 0 0 -30px}\n.ovg__play::before{margin:-9px 0 0 -6px;border-width:9px 0 9px 15px}\n.ovg .ovg__item{gap:12px;padding:6px}\n.ovg__mini{flex-basis:34%}\n.ovg__mini .ovg__play{width:26px;height:26px;margin:-13px 0 0 -13px}\n.ovg__meta{margin-top:8px}\n}\n@media (prefers-reduced-motion:reduce){.ovg__play,.ovg .ovg__item{transition:none}}\n</style>\n\n<div class=\"ovg\" data-ovg>\n\t<!--\n\t=====================================================================\n\t  LISTA DE VIDEOS  -  aquí agregas, quitas o cambias tus videos\n\t  Cada <li> es un video. El PRIMERO sale grande a la izquierda.\n\n\t  <a href=\"...\">  = enlace del video. Sirve:\n\t      · YouTube:      https://www.youtube.com/watch?v=XXXXXXXXXXX   (o youtu.be/…)\n\t      · Google Drive: https://drive.google.com/file/d/XXXXXXXX/view\n\t                      (el archivo debe estar compartido como «Cualquier persona con el enlace»)\n\t      · Archivo MP4:  https://tusitio.pe/wp-content/uploads/video.mp4\n\t  texto del <a>   = título del video\n\t  data-dur=\"6:18\" = duración que se muestra (se escribe a mano; si lo quitas, no se muestra)\n\t  data-desc=\"…\"   = descripción (solo se muestra en el video grande)\n\t  data-img=\"URL\"  = portada (opcional). Con YouTube se toma sola. En Drive\n\t                    conviene subir una portada a la Biblioteca de medios y pegar aquí su URL.\n\t  =====================================================================\n\t-->\n\t<ul class=\"ovg-datos\">\n\t\t<li data-dur=\"6:18\" data-desc=\"Documental introductorio sobre el acuerdo ambiental y el rol del Perú.\">\n\t\t\t<a href=\"https://www.youtube.com/watch?v=PEGA_ID_VIDEO_1\">¿Qué es el Protocolo de Montreal y cómo protege la capa de ozono?</a>\n\t\t</li>\n\t\t<li data-dur=\"3:45\">\n\t\t\t<a href=\"https://www.youtube.com/watch?v=PEGA_ID_VIDEO_2\">Buenas prácticas en refrigeración doméstica</a>\n\t\t</li>\n\t\t<li data-dur=\"5:12\">\n\t\t\t<a href=\"https://www.youtube.com/watch?v=PEGA_ID_VIDEO_3\">Recuperación y reciclaje de gases refrigerantes</a>\n\t\t</li>\n\t\t<li data-dur=\"2:58\">\n\t\t\t<a href=\"https://www.youtube.com/watch?v=PEGA_ID_VIDEO_4\">Testimonios de técnicos certificados</a>\n\t\t</li>\n\t\t<li data-dur=\"4:20\" data-desc=\"Ejemplo de un video guardado en Google Drive.\">\n\t\t\t<a href=\"https://drive.google.com/file/d/PEGA_ID_DE_DRIVE/view\">Ejemplo de video alojado en Google Drive</a>\n\t\t</li>\n\t</ul>\n</div>\n\n<script>\n(function () {\n\t'use strict';\n\n\tfunction ytId(u) {\n\t\tvar m = u.match(/(?:youtu\\.be\\/|youtube(?:-nocookie)?\\.com\\/(?:watch\\?(?:[^#]*&)?v=|embed\\/|shorts\\/|live\\/|v\\/))([\\w-]+)/);\n\t\treturn m ? m[1] : '';\n\t}\n\tfunction drId(u) {\n\t\tvar m = u.match(/drive\\.google\\.com\\/(?:file\\/d\\/|open\\?(?:[^#]*&)?id=|uc\\?(?:[^#]*&)?id=)([\\w-]+)/);\n\t\treturn m ? m[1] : '';\n\t}\n\tfunction esMp4(u) { return /\\.(mp4|webm|ogv)(\\?|#|$)/i.test(u); }\n\n\tfunction leer(li) {\n\t\tvar a = li.querySelector('a');\n\t\tvar url = a ? a.getAttribute('href') || '' : '';\n\t\tvar it = {\n\t\t\turl: url,\n\t\t\ttitulo: a ? a.textContent.trim() : li.textContent.trim(),\n\t\t\tdesc: (li.getAttribute('data-desc') || '').trim(),\n\t\t\tdur: (li.getAttribute('data-dur') || '').trim(),\n\t\t\timg: (li.getAttribute('data-img') || '').trim(),\n\t\t\ttipo: '', id: ''\n\t\t};\n\t\tif (ytId(url)) { it.tipo = 'YouTube'; it.id = ytId(url); }\n\t\telse if (drId(url)) { it.tipo = 'Google Drive'; it.id = drId(url); }\n\t\telse if (esMp4(url)) { it.tipo = 'Video'; }\n\t\telse { it.tipo = 'Enlace'; }\n\t\treturn it;\n\t}\n\n\tfunction portada(it, grande) {\n\t\tif (it.img) { return it.img; }\n\t\tif (it.tipo === 'YouTube') {\n\t\t\treturn 'https://i.ytimg.com/vi/' + it.id + '/' + (grande ? 'maxresdefault' : 'hqdefault') + '.jpg';\n\t\t}\n\t\tif (it.tipo === 'Google Drive') { return 'https://drive.google.com/thumbnail?id=' + it.id + '&sz=w1000'; }\n\t\treturn '';\n\t}\n\n\tfunction imagen(src, alterna) {\n\t\tif (!src) { return null; }\n\t\tvar im = document.createElement('img');\n\t\tim.alt = '';\n\t\tim.loading = 'lazy';\n\t\tim.decoding = 'async';\n\t\tim.referrerPolicy = 'no-referrer';\n\t\tim.onerror = function () {\n\t\t\tif (alterna && im.src !== alterna) { im.src = alterna; return; }\n\t\t\tif (im.parentNode) { im.parentNode.removeChild(im); }\n\t\t};\n\t\tim.src = src;\n\t\treturn im;\n\t}\n\n\tfunction el(tag, cls, txt) {\n\t\tvar e = document.createElement(tag);\n\t\tif (cls) { e.className = cls; }\n\t\tif (txt) { e.textContent = txt; }\n\t\treturn e;\n\t}\n\n\tfunction iniciar(root) {\n\t\tif (root.getAttribute('data-listo')) { return; }\n\t\tvar lis = root.querySelectorAll('ul.ovg-datos > li');\n\t\tif (!lis.length) { return; }\n\t\troot.setAttribute('data-listo', '1');\n\t\troot.classList.add('ovg--js');\n\n\t\tvar items = Array.prototype.map.call(lis, leer);\n\t\tvar actual = 0;\n\n\t\tvar grid = el('div', 'ovg__grid');\n\t\tvar principal = el('div', 'ovg__principal');\n\t\tvar escena = el('div', 'ovg__escena');\n\t\tvar info = el('div', 'ovg__info');\n\t\tvar titulo = el('h3', 'ovg__titulo');\n\t\tvar desc = el('p', 'ovg__desc');\n\t\tinfo.appendChild(titulo);\n\t\tinfo.appendChild(desc);\n\t\tprincipal.appendChild(escena);\n\t\tprincipal.appendChild(info);\n\t\tvar lista = el('div', 'ovg__lista');\n\t\tgrid.appendChild(principal);\n\t\tgrid.appendChild(lista);\n\t\troot.appendChild(grid);\n\n\t\tfunction reproductor(it) {\n\t\t\tvar w = null;\n\t\t\tif (it.tipo === 'YouTube') {\n\t\t\t\tw = document.createElement('iframe');\n\t\t\t\tw.src = 'https://www.youtube-nocookie.com/embed/' + it.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';\n\t\t\t\tw.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';\n\t\t\t\tw.allowFullscreen = true;\n\t\t\t} else if (it.tipo === 'Google Drive') {\n\t\t\t\tw = document.createElement('iframe');\n\t\t\t\tw.src = 'https://drive.google.com/file/d/' + it.id + '/preview';\n\t\t\t\tw.allow = 'autoplay; fullscreen';\n\t\t\t\tw.allowFullscreen = true;\n\t\t\t} else if (it.tipo === 'Video') {\n\t\t\t\tw = document.createElement('video');\n\t\t\t\tw.controls = true;\n\t\t\t\tw.autoplay = true;\n\t\t\t\tw.playsInline = true;\n\t\t\t\tw.src = it.url;\n\t\t\t}\n\t\t\tif (w) { w.title = it.titulo; }\n\t\t\treturn w;\n\t\t}\n\n\t\tfunction mostrarPortada() {\n\t\t\tvar it = items[actual];\n\t\t\tescena.innerHTML = '';\n\t\t\tvar b = el('button', 'ovg__portada');\n\t\t\tb.type = 'button';\n\t\t\tb.setAttribute('aria-label', 'Reproducir: ' + it.titulo);\n\t\t\tvar im = imagen(portada(it, true), portada(it, false));\n\t\t\tif (im) { b.appendChild(im); }\n\t\t\tb.appendChild(el('span', 'ovg__play'));\n\t\t\tb.appendChild(el('span', 'ovg__dur', it.dur));\n\t\t\tb.addEventListener('click', function () { reproducir(); });\n\t\t\tescena.appendChild(b);\n\t\t}\n\n\t\tfunction reproducir() {\n\t\t\tvar it = items[actual];\n\t\t\tvar w = reproductor(it);\n\t\t\tif (!w) { window.open(it.url, '_blank', 'noopener'); return; }\n\t\t\tescena.innerHTML = '';\n\t\t\tescena.appendChild(w);\n\t\t}\n\n\t\tfunction seleccionar(i, play) {\n\t\t\tactual = i;\n\t\t\tvar it = items[i];\n\t\t\ttitulo.textContent = it.titulo;\n\t\t\tdesc.textContent = it.desc;\n\t\t\tArray.prototype.forEach.call(lista.children, function (b, k) {\n\t\t\t\tif (k === i) { b.setAttribute('aria-current', 'true'); } else { b.removeAttribute('aria-current'); }\n\t\t\t});\n\t\t\tif (play) { reproducir(); } else { mostrarPortada(); }\n\t\t\tajustar();\n\t\t}\n\n\t\titems.forEach(function (it, i) {\n\t\t\tvar b = el('button', 'ovg__item');\n\t\t\tb.type = 'button';\n\t\t\tvar mini = el('span', 'ovg__mini');\n\t\t\tvar im = imagen(portada(it, false));\n\t\t\tif (im) { mini.appendChild(im); }\n\t\t\tmini.appendChild(el('span', 'ovg__play'));\n\t\t\tvar txt = el('span', 'ovg__txt');\n\t\t\ttxt.appendChild(el('span', 'ovg__t', it.titulo));\n\t\t\tvar meta = el('span', 'ovg__meta');\n\t\t\tmeta.appendChild(el('span', '', it.tipo));\n\t\t\tif (it.dur) { meta.appendChild(el('span', '', it.dur)); }\n\t\t\ttxt.appendChild(meta);\n\t\t\tb.appendChild(mini);\n\t\t\tb.appendChild(txt);\n\t\t\tb.addEventListener('click', function () {\n\t\t\t\tseleccionar(i, true);\n\t\t\t\tvar r = principal.getBoundingClientRect();\n\t\t\t\tif (r.top < 0 || r.top > window.innerHeight * 0.6) {\n\t\t\t\t\tprincipal.scrollIntoView({ behavior: 'smooth', block: 'start' });\n\t\t\t\t}\n\t\t\t});\n\t\t\tlista.appendChild(b);\n\t\t});\n\n\t\t// En computadora, la lista tiene la misma altura que el video grande (con barra si hay más videos).\n\t\tfunction ajustar() {\n\t\t\tif (window.innerWidth > 900) {\n\t\t\t\troot.style.setProperty('--ovg-alto', principal.offsetHeight + 'px');\n\t\t\t} else {\n\t\t\t\troot.style.removeProperty('--ovg-alto');\n\t\t\t}\n\t\t}\n\t\twindow.addEventListener('resize', ajustar);\n\t\tif (window.ResizeObserver) { new ResizeObserver(ajustar).observe(principal); }\n\n\t\tseleccionar(0, false);\n\t}\n\n\tfunction todo() {\n\t\tArray.prototype.forEach.call(document.querySelectorAll('.ovg[data-ovg]'), iniciar);\n\t}\n\ttodo();\n\tif (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', todo); }\n\twindow.addEventListener('load', todo);\n})();\n</script>\n",
+            "_margin": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0",
+              "isLinked": true
+            }
+          },
+          "elements": []
+        }
+      ]
+    }
+  ],
+  "page_settings": []
+}
